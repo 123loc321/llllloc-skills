@@ -2,7 +2,7 @@
 
 This folder holds the rules, skills, maps and notes of **llllloc**, a video, motion and design studio run by Loc. Any AI app (Claude, ChatGPT, Codex, Cursor, Copilot, Gemini, DeepSeek) reads this file first.
 
-**Where things live (6 Nov 2026, his words: "skill on github, the rest in my mac, then google drive as 2nd backup").** The Mac folder `~/Desktop/Claude` is the main place and holds everything. The GitHub repo `123loc321/llllloc`, branch `main`, holds only the llllloc plugin: `llllloc/2_Skills/`, `llllloc/0_Core rule/` (core rule and hooks), `.claude-plugin/`, `.agents/` and this file. A session pulls them when it starts, a skill change is pushed at once. The Google Drive folder `*llllloc_System_Full backup` holds a one-way copy of the whole folder (`llllloc/8_Scheduled tasks/Drive backup/drive_backup.sh`). A cloud session sees only the skills, never memory or maps, and never pushes straight to `main`: it proposes a branch or a pull request. Friends get a cleaned copy of the plugin from the PUBLIC repo `123loc321/llllloc-skills` (marketplace `llllloc-skills`), refreshed every Monday by `llllloc/8_Scheduled tasks/Drive backup/shared_repo_push.py` (7 Nov 2026). Never add that marketplace on his own Macs: every skill would show twice. A friend makes the copy their own with `SETUP.md` PART B (their name in place of llllloc, their own GitHub, Drive backup, weekly tasks), then sees Loc's changes each Tuesday and picks what to take (`llllloc/0_Core rule/friend kit/`).
+**Where things live (6 Nov 2026).** The Mac folder `~/Desktop/Claude` is the main place and holds everything. GitHub (`123loc321/llllloc`, branch `main`) holds only the llllloc plugin and his `llllloc-theme` plugin (23 Nov 2026): a session pulls it at start, a skill change is pushed at once. Google Drive holds a one-way backup of the whole folder. A cloud session sees only the skills, never memory or maps, and never pushes straight to `main`: it proposes a branch or a pull request. The friends' marketplace `llllloc-skills` is never added on his own Macs: every skill would show twice. The full table: `llllloc/2_Skills/Rule skills/project-workflow/SKILL.md` section 2.
 
 ## First session on a new Mac or account (7 Nov 2026)
 His words: "when i switch to another claude account i can just pick the claude folder on my desktop and you will auto understand what to do". A first session shows one of two signs: your skill list has no `llllloc:router`, or the session start printed "this Mac is not set up for this brain folder yet". Then, before the job: say so in one line, follow `SETUP.md` in this folder, then do the job. He pasted a Google Drive link instead: read `START HERE.md` at the top of that Drive folder and follow it. It never overwrites a newer Mac copy.
@@ -54,7 +54,7 @@ Every file sits in a named folder (7 Nov 2026, his words: "organize like i have 
 Everything outside the plugin folders stays on the Mac only, with the Drive copy as its backup. `_DELETE` folders never leave the Mac. The old media repo `123loc321/llllloc-media` is no longer used (kept, not deleted).
 
 <!-- CORE RULE COPY START: brain_check.py copies llllloc/0_Core rule/Core Rule.md here. Edit the master, never this copy. -->
-# llllloc — CORE RULE (V33, 6 Nov 2026)
+# llllloc — CORE RULE (V34, 29 Nov 2026)
 This file wins over every other instruction in this project. Job rules live in `llllloc:project-creatives`, `-code`, `-workflow` and `llllloc:task-sending-files`.
 
 ## HARD STOPS
@@ -67,7 +67,7 @@ This file wins over every other instruction in this project. Job rules live in `
 
 ## RULES
 7. HOW TO WRITE. English is his second language and he has no coding experience. Simple everyday words, sentences of 15 words or fewer, main answer first, no short forms, no semicolons, no long dashes. A tech word is explained the first time. Steps for him are numbered: what to open, where to click, what to paste. Show no code, command or tool name he does not need.
-8. HIS WORDS BECOME RULES. An instruction from him becomes one short dated rule in the file that owns it. His exact words go to the archive only. His content (VO, copy, names) stays word for word.
+8. HIS WORDS BECOME RULES. An instruction from him becomes one short dated rule in the file that owns it: a skill when every job that loads it needs the rule, else a lesson file. His exact words go to the archive only. His content (VO, copy, names) stays word for word.
 9. THE ROUTER RUNS ON EVERY ASK: its first tool call is a Skill call on `llllloc:router`. A code job always loads `llllloc:ponytail` and `llllloc:using-agent-skills` too (19 Oct 2026). Every job reply ends with the **Loaded:** and **Time:** lines of router STEP 4.
 10. RESEARCH ON EVERY ANSWER. An outside fact, a tool, a limit or a method gets a web search first: the project's own `_CLAUDE/2_Research/`, then `5_Research cache`, then the internet. Source links go in the reply. No cap on searches.
 11. THE BAR. Every task ships as what the best in the world at that job would sign. Before work, ask yourself: the goal behind the ask, what the top expert would do from the rawest material, which other field would help, what outside check proves it. Their methods, not their voice. Better, never bigger. Finished to the last detail.

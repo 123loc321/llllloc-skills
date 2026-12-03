@@ -51,7 +51,7 @@ Runs before a new build or a new action touches a real document.
 ```
 1. Copy a picture. Never move it.
 2. `osascript -e 'tell application "Capture One" to make new document with properties {name:"c1 scratch test", path:"<folder>", kind:session}'`
-3. Copy the picture into `<folder>/c1 scratch test/Capture/`. Then run `import d source {"<that file>"}` with `d` as the new document. Make the collection "All Images" current.
+3. Copy the picture into `<folder>/c1 scratch test/Capture/` and stop there: a session lists its Capture folder by itself. Never also run `import` (HIS RULES). Make the collection "All Images" current.
 4. `doctor` must name the scratch session. It names his document: stop and go back to step 2.
 5. Set a value, read it, preview it, revert it, read it again. Any value wrong: stop and tell him.
 6. `osascript -e 'tell application "Capture One" to close document "c1 scratch test.cosessiondb"'`. Then `tell application "Capture One" to activate`. `doctor` must name his document again.
@@ -81,13 +81,15 @@ Scripts can flag closed eyes, out of focus and bad exposure. The commands are `r
 - A catalog with no output folder: `preview` sets it to c1's preview folder and warns. Tell him.
 - `preview` adds a `c1-preview` recipe to the document. It is not a job recipe, so never export with it.
 - New session: `list` is empty until "All Images" is the current collection.
-- A session can show a variant named "EmptyName". Skip it.
+- "EmptyName" variants in a session: `import` copied files already in Capture/ again into the session root (seen 7 Nov 2026). Copy into Capture/ only.
 - Never pipe a long `c1` chain in one foreground call. A stuck preview holds the whole queue. Pass `timeout`.
 - `doctor` lists 15 script differences on 16.9. It prints 10, all new terms. No effect seen in the scratch test.
 - Keywords cannot be created by script (reported on 16.8.5). He adds them by hand.
 - Skin Tone in the Color Editor cannot be set alone. Whole Color Editor settings can only be copied (Capture One docs).
 - Hand-drawn masks stay his. `c1:edit` says how to ask for one.
 - 3 Nov 2026: the Silver+ style with a layer "Fuji Fortia SP 50 1" appeared on 24 pictures of a new catalog. No script applied it. The last one was the picture selected in Capture One. Cause unknown: check `styles` in `c1 get` after an import.
+- Launching Capture One by `make new document` reopens the last document too (Honda grade, Nov 2026): run `set current document to document "<name>.cosessiondb"`, then `doctor`, before any command.
+- A JPEG copied into a new session can arrive already edited (colour balance, colour editor, recovery) with no style listed: read `c1 get` and tell him before he grades.
 
 ## SETUP FACTS (3 Nov 2026)
 - Capture One 16.9.0.10 at `/Applications/Capture One.app`, bundle `com.captureone.captureone16`, macOS 27.0.1. Mac only: scripts do not run on Windows.
@@ -99,7 +101,9 @@ Scripts can flag closed eyes, out of focus and bad exposure. The commands are `r
 - The daily outside check watches c1 for new versions.
 
 ## HIS RULES
-His own rules for Capture One go here, one dated line each (core rule 8). None yet.
+His own rules for Capture One go here, one dated line each (core rule 8).
+- 7 Nov 2026: a grade session holds only the pictures he needs, each once: the frame to grade and its reference. Copy them into the session's Capture/ folder, no `import`, no extras.
+- 9 Nov 2026: after he grades and crops in a session, his full-res export is the final file. Export it before any upload, never upload the raw render.
 
 ## REPLY
 Say which document, which photos, what changed, and how it was proved. End with how to undo it.

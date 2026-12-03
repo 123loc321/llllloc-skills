@@ -1,15 +1,15 @@
 ---
 name: task-files-organize
-description: "Starts and feeds llllloc's project folders on his CREATIVE drive in his house structure, sorts downloads into asset folders and renames them. Runs on its name or when /llllloc:router picks it. Never deletes."
+description: "Feeds llllloc's project folders in his house structure: adds Claude's folder to an existing project, sorts downloads into asset folders and renames them. Runs on its name or when /llllloc:router picks it. A new project folder is llllloc:task-create-new-project-folder. Never deletes."
 ---
 
 # llllloc:task-files-organize
 
-Three jobs: start a project folder, add Claude's folder to one that exists, feed a project with downloaded files. Every job ends with a `Filed:` line listing every full path from `/Volumes/` or `/Users/` down. Runs only when he types its name or `/llllloc:router` picks it.
+Two jobs: add Claude's folder to one that exists, feed a project with downloaded files. Every job ends with a `Filed:` line listing every full path from `/Volumes/` or `/Users/` down.
 
-The template: `llllloc/7_Templates/PROJECT-TEMPLATE/`. The house structure is explained in `llllloc/4_Lessons/Programs/Premiere Pro/project-folder-and-sort.md`.
+A new project folder: `llllloc:task-create-new-project-folder`. Claude's notes: the template `llllloc/7_Templates/PROJECT-TEMPLATE/`. The house structure: `llllloc/4_Lessons/Programs/Premiere Pro/project-folder-and-sort.md`.
 
-Projects live at the root of `/Volumes/CREATIVE #1`, one folder each, named `YYMMDD_Client Name_Project Name`. Spaces are fine.
+Projects live at the root of `/Volumes/CREATIVE #1`, one folder each, named `YYMMDD_Client Name_Project Name`.
 
 ## THE HOUSE FOLDERS
 
@@ -61,11 +61,11 @@ The script rule (7 Oct 2026). A video project keeps one live script doc: `*_CLAU
 The presentation rule (27 Sep 2026). Every presentation goes in `<project>/0_DOCUMENTS & LUTS/Presentations/`. Make the subfolder if it is missing. Never save a presentation in `*_CLAUDE/`.
 
 The from Claude rule (28 and 29 Sep 2026).
-- Every asset Claude exports, from any skill or job, goes in the folder `*From Claude` inside its type folder: `1_VISUAL ASSET/*From Claude/`, `2_GRAPHIC ASSET/*From Claude/`, `3_SOUND ASSET/*From Claude/`. Make it the first time a file needs it.
+- Every asset Claude exports, from any skill or job, goes in the folder `*From Claude` inside its type folder: `1_VISUAL ASSET/*From Claude/`, `2_GRAPHIC ASSET/*From Claude/`, `3_SOUND ASSET/*From Claude/`.
 - Inside it, one subfolder per group, named for what it holds, in UPPERCASE: `PART-1/` for every Part 1 version, `PART-2/` and on, `DEMO/`, `ORB/` for one asset family, `FULL_V1/` or `FINAL_V1/` for the stems of one film version. Every file sits in a group subfolder.
 - Every film Claude renders is a visual asset: `1_VISUAL ASSET/*From Claude/PART-<n>/`, `FULL/`, `SOUND-REVIEW/`, `FINAL_V<n>/`, `FINAL_V<n>_SECTIONS/`.
 
-The Magnific rule (19 Oct 2026, his words). Every file downloaded from Magnific, in any job, by Claude or by him, goes in `1_VISUAL ASSET/From Magnific/ROUND <nn>/`. One folder per round: all the renders of one run, `ROUND 01` first, the next free number for the next run. The round's contact sheet sits in the same folder. Never in `**_Ref/`, `*From Claude/` or `*_CLAUDE/`.
+The Magnific rule (19 Oct 2026, his words). Every file downloaded from Magnific, by Claude or by him, goes in `1_VISUAL ASSET/From Magnific/ROUND <nn>/` (audio: the same under `3_SOUND ASSET/<VO|MUSIC|SFX>/`, no Figma). One folder per run, `ROUND 01` first, then the next free number. The round's contact sheet sits in the same folder. Never in `**_Ref/`, `*From Claude/` or `*_CLAUDE/`.
 
 The render rule (18 Oct 2026, his words), the same in After Effects, Cavalry and Premiere.
 - `4_RENDERS/`: only the final video, from the LAST app in the chain. Name `YYMMDD_<Client>_<Project>_<Video>_V<n>.<ext>` (his house name, `V<n>` from its sequence). An older final goes to `4_RENDERS/OLD VERSIONS/` first.
@@ -86,11 +86,11 @@ The MOTION rule (2 Oct 2026, widened 7 Oct 2026).
 
 The from Figma rule (29 Sep 2026): only when he types `export`, the newest Figma version goes out as JPG to `2_GRAPHIC ASSET/*From Figma/`. Folders, names and steps: read `references/figma-export.md`.
 
+The download rule (15 Nov 2026, his words: always mp4 or mov at the highest resolution). Every web video comes in through `get_video.sh "<link>" "<folder>" "<prefix>"` beside this file: the biggest picture, a VP9, AV1 or Opus file made H.264 .mp4, the web copy in `_DELETE/`. Why: Premiere and the Finder preview cannot open VP9.
+
 Moving any file (7 Oct 2026). A file can be read by path from somewhere else. Before a move, find every reader: `*_PR/*.prproj` (gunzip, then read `ActualMediaFilePath`), `**_AE/*.aep` (`strings`), every `.motion` film (its `src` paths), every build script (relative paths such as `here.parent + "/..."`), and the state docs. Fix each path the same turn, or leave the file where it is read. A moved file that Premiere uses goes offline: name each one in the reply, with the folder to relink it from.
 
 When the drive does not list, a shell move is refused, or an older project has an `ANIMATION/` folder in `*_CLAUDE/`: read `references/legacy-and-drive.md`.
-
-SORT, his Premiere panel, mirrors folders 1 to 4 into Premiere bins on the next sync. It never mirrors `*_PROJECT FILES`, which is why Claude's folder lives there. Folders an app makes for itself (`Adobe Premiere Pro Auto-Save`) are not part of the template. Never create them.
 
 Final check (7 Oct 2026). Every filing mistake he corrected is a line here. Run it before any reply that wrote, moved or made a file, on every folder touched (`ls -R`). One fail: fix it before the reply. Add a line each time he corrects a new one.
 1. No loose file outside a group folder (a `.motion` film in its film folder is fine).
@@ -104,20 +104,13 @@ Final check (7 Oct 2026). Every filing mistake he corrected is a line here. Run 
 
 ## MODE 1 — NEW: start a project folder
 
-1. Run `date`. The folder name takes today's date as `YYMMDD`.
-2. Build `YYMMDD_Client Name_Project Name`, English, ASCII, in his words. Show it in one line before you make it.
-3. `ls "/Volumes/CREATIVE #1"`, or the path he gave. Nothing lists: the drive is not plugged in. Stop and tell him to plug it in (29 Oct 2026).
-4. Copy the template tree to the root under the new name: the house folders, and in `*_CLAUDE/` only the files on top. A numbered folder is copied from the template the first time a file goes in. Never invent a different layout. Move `_TEMPLATE-RULES.md` to `_DELETE/`.
-5. Fill `*_CLAUDE/PROJECT.md`: client, kind, kinds of job, start date, status ACTIVE, the full path. The brief from what he said goes in `1_Brief/BRIEF.md`. Leave DECISIONS and STATE as templates. Do not invent a brief.
-6. Add a PATHS row for the project to the map `llllloc/3_Project maps/Project map_Creatives.md` the same turn, and say so in one line.
-7. Documents he attached go in `0_DOCUMENTS & LUTS/`, presentations in `0_DOCUMENTS & LUTS/Presentations/`, references in `1_VISUAL ASSET/**_Ref/`. Keep their names.
-8. Reply with the tree and a `Filed:` line.
+`llllloc:task-create-new-project-folder` owns it (1 Dec 2026). Files he attached then go in: documents to `0_DOCUMENTS & LUTS/`, presentations to `0_DOCUMENTS & LUTS/Presentations/`, references to `1_VISUAL ASSET/**_Ref/`. Keep their names.
 
 ## MODE 2 — ADD: the project exists, Claude's folder does not
 
 1. `ls` the project folder, full path from its map row.
 2. Copy the template's `*_PROJECT FILES/*_CLAUDE/` files on top into the project's `*_PROJECT FILES/*_CLAUDE/`. Touch nothing else.
-3. Fill `PROJECT.md` and add the map row, as in NEW steps 5 and 6.
+3. Fill `PROJECT.md` (client, kind, kinds of job, start date, status ACTIVE, full path) and add the PATHS row to `llllloc/3_Project maps/Project map_Creatives.md`.
 4. Reply with a `Filed:` line.
 
 ## MODE 3 — INGEST: sort downloaded files into the project

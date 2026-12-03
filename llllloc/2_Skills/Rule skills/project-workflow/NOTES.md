@@ -12,3 +12,12 @@ llllloc:task-workflow-update is now llllloc:task-workflow-best-practices (the ro
 - 261107: brain tidy: paths to 0_MCP, 4_Versions/Core rule, deck-shell folder; house rule (his words).
 - 261107: core rule folder renamed 1_Core rule -> 0_Core rule (his words: core rule listed first).
 - 261107: connectors folder is llllloc/1_Connectors/<group>/<Connector>/ (his words: all connectors in one folder).
+- 261110: section 2 gets the Friends' copy row (moved from AGENTS.md top part, workflow update).
+- 2026-11-12: SPLIT rule 12 also checks the job file is open (a client 11 Nov: video 2 .aep open when six lanes started). Old copy in the Old/ folder dated 261112.
+- 261113: SPLIT rule 6 message route = SendMessage to the local_ id, tested 12-13 Nov 2026 (was: untested send_message).
+- 14 Nov 2026: section 3: the session that pushed a skill change reads the Mac master before using that skill again (his ok, research speed plan fix 12). Old in Old/261114_before_research-speed.
+- 2026-11-18: suggestions queue (his go 13:24): where-things-live row for the Suggestion queue.
+- 2026-11-18 13:55 (his words: change the name to work flow update): notebook renamed *_Workflow review -> *_Workflow update.
+- 2026-11-18 13:56 (his words: make new folder for it: 0_CLaude, workflow update is a part of that big folder): page moved to 0_Claude/Workflow update/Review.
+- 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.
+- 2026-11-29: LEAN TEST for every source of rules, queue.py gate (passes, replaces). Old/261129_before_lean-workflow.

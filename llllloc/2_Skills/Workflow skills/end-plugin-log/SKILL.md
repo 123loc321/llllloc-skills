@@ -126,7 +126,7 @@ Find the wrong turns: the studio's corrections, a version bumped twice in one ho
 
 - **A rule that existed and was broken gets an instrument, never more words.**
 - **Where a skill change goes (29 Oct 2026, replaces the 13 Oct rule).** A skill change goes the way `llllloc:task-skill-creator` delivers it: the Mac master in `llllloc/2_Skills/` is changed, committed and pushed, and the `llllloc` plugin syncs it (its rule 2, 6 Nov 2026). Never write into `~/.claude/skills/`.
-- **THE `description` CAPS AT 1024 CHARACTERS.** Count it back out of the saved file and print the count beside the `.skill` path:
+- **THE `description` CAPS AT 1024 CHARACTERS.** Count it back out of the saved file and print the count beside the skill's Mac folder path:
 
   ```
   awk '/^description:/{s=1} s{print} /"$/{if(s&&NR>2)exit}' SKILL.md | wc -c
@@ -206,7 +206,7 @@ Briefly, in this order:
 
 1. **What changed:** versions first, then the parts.
 2. **What the mistakes pass found**, one line each.
-3. **WHERE EACH RULE NOW LIVES**, one line each. Each skill changed, with its description count and its `.skill` path. Gate checks waiting for his OK. **A rule with no instrument is named as such.**
+3. **WHERE EACH RULE NOW LIVES**, one line each. Each skill changed, with its description count and its pushed commit. Gate checks waiting for his OK. **A rule with no instrument is named as such.**
 4. **THE LEAN NUMBERS:** the 6a output and the 6c before and after. A missing count means the lean pass did not run.
 5. **What needs his judgement.**
 6. **Every file written or parked**, folder and file name in plain words.

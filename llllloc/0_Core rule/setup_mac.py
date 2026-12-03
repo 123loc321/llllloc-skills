@@ -10,7 +10,8 @@
 2. <brain>/.agents/skills: one link per skill folder, for Codex, Gemini, Cursor and Copilot.
    Google Drive cannot store links, so a copy from Drive needs them made again.
 3. ~/.claude/settings.json (a dated backup first): the llllloc-brain marketplace, the llllloc plugin turned on,
-   the skill list room at 3%. Every other line stays as it was. The marketplace source is
+   the skill list room at 3%, and on his own git copy only the advisor (advisorModel "fable", 23 Nov 2026,
+   kept if already set: code.claude.com/docs/en/advisor). Every other line stays as it was. The marketplace source is
    - his git copy (a .git folder): his private GitHub 123loc321/llllloc (marketplace llllloc-brain, auto-update on)
      when it answers, else this folder. Never the shared repo: the same plugin twice shows every skill twice.
    - a copy with no .git (the Drive template, a friend's Mac): the public shared repo 123loc321/llllloc-skills
@@ -111,7 +112,9 @@ if "--brain-only" not in sys.argv:
     known[name] = market
     enabled[mine] = True
     u["skillListingBudgetFraction"] = 0.03
+    if os.path.isdir(os.path.join(BRAIN, ".git")):  # his copy only: a friend's plan may bill Fable to usage credits
+        u.setdefault("advisorModel", "fable")
     if os.path.realpath(BRAIN) not in {os.path.realpath(os.path.expanduser(p)) for p in ("~/llllloc", "~/Desktop/Claude")}:
         u.setdefault("env", {})["LLLLLOC_BRAIN"] = BRAIN  # the hooks look in those two places, else here
     save(user, u)
-    print(f"settings: ~/.claude/settings.json -> llllloc plugin from {where}, skill list room 3%")
+    print(f"settings: ~/.claude/settings.json -> llllloc plugin from {where}, skill list room 3%, advisor {u.get('advisorModel', 'off')}")

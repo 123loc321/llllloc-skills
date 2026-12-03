@@ -1,6 +1,6 @@
 ---
 name: task-learn
-description: "Deep-studies one finished llllloc thread and turns what went wrong, and what worked, into numbered changes to the workflow he can accept line by line. Measures the thread from its own transcript, finds the root cause of each correction (often a wrong rule inside a skill), names the one file that owns each fix, then applies only the lines he answers ok. Use when he sends only the word learn, types llllloc:task-learn, or asks to deep study a thread and suggest what to add to the workflow. Never runs on its own, never on a sentence that only contains the word learn, and never changes a file before his ok."
+description: "Deep-studies one finished llllloc thread and turns what went wrong, and what worked, into numbered changes to the workflow he can accept line by line. Measures the thread from its own transcript, finds the root cause of each correction (often a wrong rule inside a skill), names the one file that owns each fix, then applies only the lines he answers ok. Use when he sends only the word learn, types llllloc:task-learn, or asks to deep study a thread and suggest what to add to the workflow. Also runs a light study at every end that writes into the suggestions queue (from llllloc:end), and owns the queue's review page in llllloc note: 'build my review page' and 'apply my review'. Never runs on its own, never on a sentence that only contains the word learn, and never changes a file before his ok or tick."
 ---
 
 # llllloc:task-learn (22 Oct 2026)
@@ -13,7 +13,7 @@ A thread that taught something pays for itself only when the lesson reaches the 
 2. Root cause before fix. Every finding names WHY it happened and quotes the line that caused it. Why: in the RB06 thread two of his corrections came from a wrong rule inside a skill. A new rule on top would have fought the wrong one.
 3. Evidence is a tool result. A count, a time, a quote of his words, a file and line. "Felt slow" is not a finding. Never write a finding for something that did not happen.
 4. Fix the old line before adding a new one. A rule that existed and was missed gets a check step with a go-back line, never more words (house rule). A wrong rule gets rewritten. Only a gap gets a new line, paid for by a cut.
-5. Better, never bigger. At most 9 suggestions. The ones that do not make the cut go to the study file under "Also seen".
+5. Better, never bigger. At most 9 lines in the chat. The rest go to the study file under "Also seen" and to the queue, never dropped.
 
 ## STEPS
 
@@ -62,11 +62,11 @@ For each moment ask why, up to three times, until the answer is a file, a missin
 | WRONG RULE | A skill or file told Claude the wrong thing | Rewrite that line. Quote file and line (`grep -n`) |
 | MISSED RULE | The rule exists and was skipped | A check step with a go-back line, or a TESTSET line |
 | MISSING RULE | No file covers it | One dated line in the owner, paid for by a cut |
-| TOOL TRAP | A program behaves in a way Claude did not know | The tool skill TRAPS list, or `4_Lessons/Programs/<Program>/` |
-| METHOD | A craft method that worked better | The job's method file, or the task skill that owns the craft |
+| TOOL TRAP | A program behaves in a way Claude did not know | `4_Lessons/Programs/<Program>/` (THE LEAN TEST) |
+| METHOD | A craft method that worked better | The job's method file, or `4_Lessons/Craft/` or `Prompts/` |
 | COST | Time or tokens spent for nothing | The step or tool skill that caused it |
 
-The owner file comes from `llllloc:task-workflow-best-practices` UPDATE step 1: one home per rule. Every finding ends in one of three ways: a file fix, a TESTSET line (`llllloc:task-skill-creator` kit), or no change.
+THE LEAN TEST picks skill or lesson, then `llllloc:task-workflow-best-practices` UPDATE step 1 the file: one home per rule. Every finding ends in one of three ways: a file fix, a TESTSET line (`llllloc:task-skill-creator` kit), or no change.
 
 ### 4. Check each fix before it is shown
 
@@ -80,7 +80,7 @@ The owner file comes from `llllloc:task-workflow-best-practices` UPDATE step 1: 
 The study file is `LEARN_<thread title>_<YYMMDD>.md`, written straight to `llllloc_workflow/5_Old reports/` and sent with `llllloc:task-sending-files`. It holds, in this order:
 
 1. What went wrong, and why: one table, moment, times, class, root cause.
-2. Suggestions, biggest effect first. Each: the change in one line, the owner file, the new text drafted in full, what it buys with a number, its label.
+2. Suggestions that pass THE LEAN TEST, biggest effect first, grouped by `passes`; the lessons it filed, one line each. Each: the change in one line, the owner file, the new text drafted in full, what it buys with a number, its label.
 3. What worked and why: the wins worth keeping.
 4. Also seen: findings that did not make the top 9.
 5. Only he can decide: choices that change his goal.
@@ -92,18 +92,57 @@ The chat reply: the main finding in two sentences, then the top suggestions as n
 
 - `ok` or his words: apply through the channel `llllloc:task-workflow-best-practices` names for that part. A skill change goes through `llllloc:task-skill-creator` DELIVER. A method file is edited in place, its old copy in `Old/`. A core rule change: the full draft in the chat, then that skill's core rule row on his yes.
 - `skip`: change nothing.
+- A line he does not answer goes to the queue (`queue.py add`, THE QUEUE), so nothing found is lost.
 - Every answered line, ok or skip, gets one row in the learn log.
 - Check: count the ok lines against the changes made. One is missing: go back to step 6.
 
 ### 7. Log
 
-1. Append to `llllloc_workflow/1_Lessons/Learn log.tsv`, one row per suggestion: `date | thread | finding | class | owner file | ok or skip`. No file yet: start it with that header.
+1. Append to `llllloc_workflow/1_Lessons/Learn log.tsv` (queue lines get their row from `queue.py` itself), one row per suggestion: `date | thread | finding | class | owner file | ok or skip`. No file yet: start it with that header.
 2. Append one dated section to `Lessons_Workflow.md`: what the study found, what changed.
 3. His exact words go to `Your words.md`.
 
+## THE QUEUE (18 Nov 2026, his words: learn at every end, queue the suggestions, "review and tick them later")
+
+Every workflow suggestion waits in one queue on the Mac until he ticks it on his review page. A change he orders in words in a chat is still done at once. Data, Mac only: `llllloc_workflow/1_Lessons/Suggestion queue/` (`queue.jsonl` the queue, `ledger.jsonl` every event, `QUEUE.md` a readable view). Tool: `queue.py` beside this file, always run from the Mac master:
+
+```
+python3 -I "$HOME/Desktop/Claude/llllloc/2_Skills/Workflow skills/task-learn/queue.py" <add FILE.json | page | approved | mark Q<n> applied <hash> | list | count | test>
+```
+
+Scope is every part of the workflow, one kind tag each: `core` `router` `skill` `hook` `folders` `connector` `schedule` `memory` `note`. A suggestion that installs an outside skill, plugin or MCP says its SkillSpector scan comes first (`llllloc:project-workflow` section 3).
+
+| Mode | When | Does |
+|---|---|---|
+| END STUDY | `llllloc:end` STEP 5, every end | Steps 1 to 4 above, light: `thread_scan.py --brief` (a quarter second, about 6,000 characters on a 94 MB chat) and the six WRAP-UP questions of `llllloc:task-workflow-best-practices`. Every real finding passes THE LEAN TEST: a lesson is written now, a rule becomes a card, one per root cause, no cap (his words 18 Nov 2026), through a scratch JSON and `queue.py add`. Never applies. Target: about 2 minutes |
+| REVIEW PAGE | "build my review page", "review my suggestions" | `queue.py page`: reads his ticks first, then refreshes the llllloc note page `0_Claude/Workflow update/Review`, grouped by `passes`, biggest score first. Reply: the open count |
+| APPLY | "apply my review" | The steps below |
+
+THE LEAN TEST (29 Nov 2026, his words: "in the skill i prefer keeping only the rules that's matter a lot for every job and the rest can go to lessons or experience file and get pulled out only when needed to"). Its one home is here. It runs on every new rule or suggestion, wherever it comes from: an end study, `learn`, a workflow review, a health check, an outside update, his correction in a chat. In this order:
+1. `grep` the skills and lessons. Already there and nothing contradicts it: no card.
+2. A wrong line in a skill: a card, `passes: wrong line`. A fault in a script or hook: `passes: fault`.
+3. It matters on every job that loads that skill: a card, `passes: every job`. Both name in `replaces` the old line they cut or rewrite.
+4. A setup, connector, schedule or memory change only he can decide: `passes: his choice`.
+5. Anything else: one line in the lesson file (`llllloc:end` STEP 3 table; side sessions: `llllloc_workflow/1_Lessons/Side sessions.md`), no tick. Check: a skill lists that folder. None does: the card is the pointer line only.
+Exception: he says in words to put it in a skill.
+Before a card: `queue.py list`. The same fault is open in other words: reuse its `key`, so it merges. `queue.py add` refuses a card without `passes`, and the page groups by it.
+
+A suggestion is a card he reads before he ticks (18 Nov 2026, his words: "explain it more in detail ... what happened? why ... what problem does it fix? how does it fix it?"). Simple words, short sentences, real times and numbers, every tech word explained once; code words only in `draft`. The JSON list fields: `passes`, `replaces` (THE LEAN TEST), `kind`, `owner` (the file or skill), `title` (a plain headline: what changes for him), `happened` (the moment, with its time and numbers), `cause` (why it happened), `problem` (what it costs him if left), `fix` (how the fix works), `after` (what he will notice), `risk` (what could go wrong, how to undo), `label` (TESTED, DOCS, PRACTITIONER or HYPOTHESIS, with `test`: what would prove a guess), `draft` (the exact new text), `impact` (1 small, 2 medium, 3 big: a round of his notes is 3), `key` (a short slug: the same fault gets the same key). `queue.py edit` rewrites a card already queued.
+
+On the page (29 Nov 2026, his words): the green box = yes, the red box = rejected, never offered again (typed `no` still works). His other words on a line are read too and win over the draft. Untouched, or both boxes on = waits. The boxes are `review_boxes.js`, a SiYuan JS snippet that `queue.py page` installs and refreshes.
+
+APPLY:
+1. `queue.py approved` (it reads the page first) lists the ticked lines.
+2. Apply each through its channel in `llllloc:task-workflow-best-practices` THE PARTS: a skill through `llllloc:task-skill-creator` DELIVER (commit and push), the core rule as its full new text in the chat and only on his yes to that text, an outside install only after its scan and his yes.
+3. `queue.py mark Q<n> applied <short hash>` writes the result on his page line, moves the line at once to today's Done page and writes the Learn log row. A ticked line that proves wrong while applying: `mark Q<n> rejected "<why>"` and tell him.
+4. Check: every ticked line is marked. One is not: go back to step 2.
+5. `queue.py page`. The script does the tidy work itself, so nothing rests on memory (his words 18 Nov 2026: "so you can always remember"): decided lines live on day pages `Review/Done/<YYYY-MM-DD>`, every page that holds sub pages shows each as a card, an empty group heading goes to `_DELETE`. Never deleted. Check: its `cards:` line printed; missing: run `page` again.
+
+`queue.py test` proves the round trip on the real page (tick, `no`, red box, both, rewrite, all put back): run it after any change to `queue.py` and after a SiYuan update.
+
 ## WITH END
 
-`learn` comes before `end`. When `end` runs after `learn`, its WRAP-UP and workflow lesson are already done: `llllloc:end` writes `Workflow: see learn` and moves on.
+`learn` comes before `end`. When `end` runs after `learn`, its END STUDY and workflow lesson are already done: `llllloc:end` writes `Workflow: see learn` and moves on.
 
 ## THE REPLY
 

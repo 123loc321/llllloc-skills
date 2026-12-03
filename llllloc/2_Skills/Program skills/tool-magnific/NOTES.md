@@ -12,3 +12,11 @@
 261031 | RULE 6 BOARD LAYOUT: plates panels right-aligned on one line, generator rows left-aligned on a second line, plates purple #7C3AED, no nested panels. Round 90. 16,351 to 16,498 chars.
 261031 | RULE 6: plates purple is #2B192D, read from the panel he coloured by hand; #7C3AED showed blue. Round 91.
 261107 | RULE 9 RELIGHT AND GRADE: one fresh NB2.1 node per frame edits the finished frame with a lighting-setup prompt and the client's scene photo as light-only plate; never the Relight node; recipe in 4_Lessons/Programs/Magnific/relight-nb21-prompt.md. Three long lines shortened, nothing dropped. 16,473 to 16,495 chars.
+261108 | RULE 10 4K UPSCALE: a fresh NB2.1 4K edit of the approved picture, never the Upscale tool, always wired with high-res cloth packshots, the character sheet and the character head crop; recipe in 4_Lessons/Programs/Magnific/upscale-4k-nb21.md. Six long lines shortened, nothing dropped. 16,495 to 16,488 chars.
+261108 · end of TAL R5: RULE 6 never call spaces_arrange_nodes (moved 324 nodes); 3 lines shortened to pay for it
+
+- 2026-11-09: RULE 10 gains his "redo these in 4K" rule (duplicate the marked nodes, set copies to 4K, run the copies); heading and plate line shortened to stay under 16,500 characters (16,469 -> 16,493).
+- 2026-11-09: RULE 8 rewritten (his words 23:41: never attach a faulty or approved gen render to another node, fresh prompt with source plates; only "edit this image" opens an edit) + CHECK step with go-back; ORDER steps 5-8 merged; RULE 4 slug trap shortened; file back under 16,500.
+- 27 Nov 2026: RULE 4 draft lineup Seedream 5.5 2K -> 1K (his words: "use sd5.5 1k for draft mode only"), 2K only for a final or on his word; GPT create data now names thinkingLevel high; trimmed two lines to stay under 16,500.
+- 2026-11-29: review applied (his green boxes): see Old/261129_before_review-apply.
+- 2026-12-01: job folder made by Claude, steps in app-homes.md.

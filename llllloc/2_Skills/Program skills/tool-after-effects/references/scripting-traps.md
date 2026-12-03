@@ -14,3 +14,5 @@ Moved from SKILL.md on 14 Oct 2026, unchanged. Read in full before the first scr
 - Making a precomp wider by script re-centers that layer's anchor in the parent comp. Set the anchor back right after.
 - Many items: use the `batch_*` tools. One call per item is slow and floods the bridge.
 - A failed call: read `error` and `line`, then `get_recent_errors`. A call that timed out may still finish in After Effects: list the layers before you repeat it.
+- ES3 reserved words (`in`, `class`) never as object keys. In a shape group, set all Rect values before `addProperty` of the Fill, then re-read handles by index. `app.executeCommand` Undo may not revert a script's undo group: repair forward. Never add layers inside a loop over `comp.layers`: collect first (19 Nov 2026).
+- `Layer.copyToComp` on a parented layer (or one with a linked expression) fails inside an undo group: copy in its own call, find the copy by name, never by index, re-parent, then set the child's local Position again. A half-run script right after a save: close without saving and reopen (19 Nov 2026).

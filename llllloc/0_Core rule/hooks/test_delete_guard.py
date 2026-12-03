@@ -16,6 +16,11 @@ CASES = [
     ("heredoc with words and apostrophe", "cat > a.md <<'EOF'\nHe said: don't rm it, find -delete and git clean are blocked\nEOF\necho done", None),
     ("two heredocs like the save step", "M=x; cat > \"$M/a.md\" <<'EOF'\n- blocks rm, rmdir, find -delete, git clean outside _DELETE\nEOF\n"
      "echo \"- line\" >> \"$M/MEMORY.md\"; cd \"/b\" && git add -A && git commit -q -F - <<'EOF'\nllllloc hooks: delete guard\n\nCo-Authored-By: x\nEOF\ngit log -1", None),
+    ("semicolon no space (Q115)", "ls; rm /x/a.txt", "deny"),
+    ("semicolon glued (Q115)", "ls;rm /x/a.txt", "deny"),
+    ("rm on a new line (Q115)", "ls\nrm /x/a.txt", "deny"),
+    ("subshell rm (Q115)", "(cd /x && rm b.txt)", "deny"),
+    ("temp rm with 2>&1", "rm -f /tmp/gate.txt 2>&1", None),
     ("ls", "ls -la ~/Desktop", None),
 ]
 bad = 0

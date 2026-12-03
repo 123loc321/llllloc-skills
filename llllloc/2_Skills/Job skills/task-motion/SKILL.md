@@ -18,6 +18,13 @@ A rule changes only when he says so in words. The how-to detail lives in `REFERE
 - His rules are fixed. A tag [R1] to [R40] marks his rule. The numbers and methods around it are starting points from past films: break one when the shot gets better, and name the break in one line [R18]. His words: `llllloc_workflow/1_Lessons/Your words.md`.
 - Easing, transitions, holds, composition and light are Claude's calls. His note after each version steers them. Each version names the one choice Claude is least sure of.
 
+## STAGESHOW IS THE BASE (23 Nov 2026, his words: "use this as base for every design + motion in everything")
+The router loads `llllloc:stageshow` (MIT) with this skill on every motion job, in every program.
+- Before the first build, read its `references/motion.md` and `references/choreography.md`: beats, causes, loops, curves, staggers, holds, changing text. Their numbers are the starting values in After Effects, Cavalry, MOTION or code.
+- Directions: four, two made the usual way and two copied from the closest Stageshow gold examples (his words 23 Nov 2026). A copy keeps the gold's beats, timing, easing and framing, never its look: colours, fonts and surfaces follow the job's direction, DesignSystem file and brand ("must modify its color, font, appearance to follow the current direction of the job"). THE LOOK IS PER PIECE still holds.
+- Filming a gold: the shared workspace, `llllloc/2_Skills/Job skills/task-design/references/stageshow-workspace.md`. Code: its kit, then film and pass `--gate`. Other programs: rebuild the filmed gold there.
+- His tagged rules, the job's DesignSystem file and the brand win over Stageshow. Name the Stageshow rule you set aside.
+
 ## NO RENDER. NO VIDEO IN THE CHAT [R32] (30 Sep 2026)
 He reviews every version live where it was built: the MOTION preview or the Figma Motion timeline. A render costs his time and adds nothing.
 1. Build or change the film in MOTION through its connector (`motion_scene_set`, `motion_layer_set`, `motion_content_set`), or in Figma Motion with `use_figma` keyframes on duplicated frames.

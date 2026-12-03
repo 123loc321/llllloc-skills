@@ -4,3 +4,7 @@
 - 26 Oct 2026, round 57: app project files live in *_PROJECT FILES/<APP>/ (house folder row, final check 2). Paid by cutting two lines the MOTION rule and final check 1 already cover.
 - 29 Oct 2026: Mac-first for the Code tab (round 76). Cloud paths, device tools, the To Mac pipeline and save cards replaced by Mac paths, file cards and the Desktop round folder. His yes in the migration session.
 - 5 Nov 2026: THE RENDER RULE line, never trash OLD VERSIONS renders in any cleanup (his words).
+- 15 Nov 2026: download rule + get_video.sh (highest resolution, VP9/AV1/Opus made H.264 .mp4, web copy to _DELETE). Paid for by moving the SORT paragraph to references/bin-tree.md and cutting a repeated line. 16,473 -> 16,485 characters.
+- 2026-11-29: review applied (his green boxes): see Old/261129_before_review-apply.
+- 2026-12-01: MODE 1 copies his own master `~/Desktop/MY TEMPLATE/Video` whole, not the brain template (his yes). Paid by cutting a repeated trigger line and wording. Old/261201_before_his-master-folder.
+- 2026-12-01: MODE 1 NEW moved to llllloc:task-create-new-project-folder.

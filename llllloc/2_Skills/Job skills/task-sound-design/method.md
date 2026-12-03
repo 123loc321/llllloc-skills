@@ -1,6 +1,6 @@
 # The method
 
-The craft behind the steps. From the 10 Oct 2026 research pass (film, trailer, music video and brand film sound designers, Premiere mixers; ~40 sources, report in `llllloc/5_Research cache/jobs/sound.md` line 2026-10-10 and `reports/Sound design for brand films.md`).
+The craft behind the steps. From the 10 Oct 2026 research pass (film, trailer, music video and brand film sound designers, Premiere mixers; ~40 sources, report in `llllloc/5_Research cache/jobs/sound/sfx-and-mix.md` line 2026-10-10 and `reports/Sound design for brand films.md`).
 
 ## Contents
 - The rule above the others

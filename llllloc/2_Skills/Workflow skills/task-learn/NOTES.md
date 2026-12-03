@@ -1,3 +1,14 @@
 # NOTES — llllloc:task-learn
 - 22 Oct 2026 V1: new skill. The word learn deep-studies a thread: thread_scan.py on the transcript, read_thread, root cause classes, max 9 lines, ok/skip per line, Learn log.tsv. Built from the RB06 study. Round 49.
 - 29 Oct 2026: Mac-first for the Code tab (round 76). Cloud paths, device tools, the To Mac pipeline and save cards replaced by Mac paths, file cards and the Desktop round folder. His yes in the migration session.
+- 2026-11-18: suggestions queue (his go 13:24): THE QUEUE section (END STUDY, REVIEW PAGE, APPLY), queue.py added, thread_scan.py --brief and fixed brain path, unanswered learn lines go to the queue.
+- 2026-11-18 (his ask 13:45): suggestion = a plain-words card (happened, cause, problem, fix, after, risk, how sure); no cap; queue.py edit; refresh rewrites only changed cards.
+- 2026-11-18 13:55 (his words: change the name to work flow update): notebook renamed *_Workflow review -> *_Workflow update.
+- 2026-11-18 13:56 (his words: make new folder for it: 0_CLaude, workflow update is a part of that big folder): page moved to 0_Claude/Workflow update/Review.
+- 2026-11-18 14:05 (his words: after finished these should moved to done right?): decided lines move to Done at once; empty group headings parked; every card folded.
+- 2026-11-18 14:10 (his words: done list divided by day, shown on the Done page so I can click it): Done/<YYYY-MM-DD> day pages, each a gallery card on Done (connector add_card).
+- 2026-11-18 14:16 (his words: update the workflow so you can always remember to do this): mark moves a decided line to Done at once; page puts a card for every sub page on its parent (ensure_cards); step 5 says the script does it.
+- 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.
+- 2026-11-29: green and red boxes on the Review page (review_boxes.js, ensure_boxes, red = rejected). Old/261129_before_reject-box.
+- 2026-11-29: review applied (his green boxes): see Old/261129_before_review-apply.
+- 2026-11-29: LEAN TEST for every source of rules, queue.py gate (passes, replaces). Old/261129_before_lean-workflow.

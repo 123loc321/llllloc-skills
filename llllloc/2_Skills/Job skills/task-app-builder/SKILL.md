@@ -34,6 +34,7 @@ A site with marketing pages and an app uses both, page by page. Unsure: build th
 
 ## STEP 3 — BUILD RULES FOR BOTH
 
+- Icons: Phosphor first, by the ICONS rule in `llllloc:task-design` `references/craft-library.md` (14 Nov 2026).
 - Stack: follow the project's stack. A new standalone page is one HTML file with its CSS and JS inside. Load libraries only from the hosts the delivery allows.
 - Semantics: `<button>` for actions, `<a>` for navigation. A name on every control. Decorative layers `aria-hidden="true"`. Full floor: `references/accessibility.md`.
 - States: every interactive item has hover, `:focus-visible`, active and disabled. Every data view has loading (a skeleton shaped like the content), empty and error.

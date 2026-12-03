@@ -229,7 +229,7 @@ changing the accused plugin first.
 
 ## Delivering an edited skill
 
-After editing this skill, ship it by `llllloc:task-skill-creator` rule 2 (29 Oct 2026). The `.skill` carries
+After editing this skill, ship it by `llllloc:task-skill-creator` DELIVER (commit and push, 6 Nov 2026). The commit carries
 the whole folder, the CEP template and the references too. Keep the SKILL.md description dense but
 under the character cap.
 

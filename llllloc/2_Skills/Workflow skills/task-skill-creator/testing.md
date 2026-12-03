@@ -21,7 +21,7 @@ Seeing a skill trigger proves Claude found it, not that it did the job. Test two
 - Tests for one skill live in `llllloc/2_Skills/<group>/<skill-name>/TESTS.md`, in the light format below. Tests for the whole workflow (router picks, rules) live in `TESTSET.md` beside this file.
 - No with-and-without-skill test (his word, 16 Oct 2026). A change is tested old version against new version, below.
 - He runs on the top model. Ask the Opus question: does the skill avoid over-explaining?
-- A test costs his plan usage. Ask his yes before each run, with the number of runs (core rule 1).
+- A test costs his plan usage. Ask his yes before each run, with the number of runs (core rule 1). A time told to him comes from one full run, or is labeled "one step only, the full run is not timed" (24 Nov 2026: told 3 minutes, took 16 and 24).
 
 ## Old against new on TESTSET.md (21 Oct 2026)
 

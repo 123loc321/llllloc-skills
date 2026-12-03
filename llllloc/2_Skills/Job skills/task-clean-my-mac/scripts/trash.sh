@@ -9,6 +9,12 @@ H="$HOME"
 GO="$(mktemp -t trashgo)"; : > "$GO"; refused=0; links=0
 while IFS= read -r p; do
   [ -z "$p" ] && continue
+  # His keep file (his words 21 Nov 2026): refuse it and any folder that holds it. macOS names ignore case.
+  KEEP_ISO="$(printf '%s' "$H/Desktop/Path_Finder_26_1_10_TNT.iso" | tr '[:upper:]' '[:lower:]')"
+  lp="$(printf '%s' "${p%/}" | tr '[:upper:]' '[:lower:]')"
+  if [ "$lp" = "$KEEP_ISO" ] || [ "${KEEP_ISO#"$lp"/}" != "$KEEP_ISO" ]; then
+    refused=$((refused+1)); echo "REFUSED (his keep file, Path_Finder ISO): $p"; continue
+  fi
   case "$p" in
     *"/OLD VERSIONS"*|*"/4_RENDERS/"*|*"/Phosphene/_CLAUDE/4_Builds/Old"*|*"/SuperIsland/_CLAUDE/4_Builds/Old"*|*"/Rclone UI/_CLAUDE/4_Builds/Old"*|*"/COTABBY/_CLAUDE/4_Builds/Old"*)
       refused=$((refused+1)); echo "REFUSED (render or restore point): $p"; continue ;;

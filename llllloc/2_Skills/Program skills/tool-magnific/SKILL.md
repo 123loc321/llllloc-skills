@@ -1,6 +1,6 @@
 ---
 name: tool-magnific
-description: "How Magnific is driven on every job: a space, board, node, reference plate, style frame or generation. Runs when the user types its name or when /llllloc:router picks it for one request. Never on its own. Owns board rules, the default render (the 2-node lineup: GPT 2.5 Sunburst Low 1K, Nano Banana 2.1 1K), plate uploading and naming, the @file name tag, reference wiring, the fresh-prompt version rule, the download command (Mac plus Figma), the new-prompt-new-node rule, space creation, the image auto-run rule and the no-video rule."
+description: "How Magnific is driven on every job: a space, board, node, reference plate, style frame or generation. Runs when the user types its name or when /llllloc:router picks it for one request. Owns board rules, the default render (the 3-node draft lineup: Seedream 5.5 1K, GPT 2.6 Sunburst Low 1K, Nano Banana 2.1 1K), plate uploading and naming, the @file name tag, reference wiring, the fresh-prompt version rule, the download command (Mac plus Figma), the new-prompt-new-node rule, space creation, the image auto-run rule and the no-video rule."
 ---
 
 # llllloc:tool-magnific
@@ -11,16 +11,16 @@ This skill owns the BOARD. `llllloc:task-prompt` owns the prompt text, the namin
 
 - Video: never build a video node and never run a video on Magnific. He renders video on another site. The video prompt ships in the chat as a copy block (`llllloc:task-prompt` section 9).
 - Every image generation is a node on the project's Magnific space, run on the board. Never generate with `images_generate` and bring the result back (19 Oct 2026, his words: make everything inside this space only).
-- No space yet: create one with `spaces_create`, named after the project folder. Add its row to `llllloc/3_Project maps/Project map_Creatives.md` on the Mac the same turn (bare address) and say `Added: <project> SPACE link.`
+- No space yet: create one with `spaces_create`, named after the project folder, inside his Magnific project `loc`, in the folder named after the job (9 Nov 2026, his words: "for the new magnific space please always put it in loc/ project name"). Folder missing or found, and its names: `llllloc:task-create-new-project-folder` `app-homes.md` MAGNIFIC (1 Dec 2026: Claude makes it). Never move his old spaces. Add its row to `llllloc/3_Project maps/Project map_Creatives.md` on the Mac the same turn (bare address) and say `Added: <project> SPACE link.`
 - Build the nodes, then RUN every one at once, unasked, with the rule 4 settings. He never has to say run.
 - Before the run: `account_balance`. The report line carries the settings and the cost.
-- A board node that fails: fix its settings and run it on the board once more. Only a node that fails twice runs through `images_generate` (rule 6), its result back beside it as `<node name> RESULT`, and the reply names each node that did.
+- A board node that fails: fix its settings and run it on the board once more. A second failure goes through rule 6, and the reply names each such node.
 - After the run: STOP. The board is the delivery (19 Oct 2026, his words: skip downloading, checking every frame, the contact sheet and the best pick). No download, no contact sheet, no model ranking, until he says `download`. The reply is the one-line board report.
-- `DOWNLOAD` MEANS MAC PLUS FIGMA (20 Oct 2026, his words: whenever I say download, do this, but do not download the already downloaded assets). The frames are the ones he names, else every node marked Approved.
-  1. Skip what is already on his Mac: list every `1_VISUAL ASSET/From Magnific/ROUND <nn>/` of the job and drop each frame whose file name is already there. Nothing new: say so in one line and stop.
-  2. Save the rest in the next free `ROUND <nn>/` (owner `llllloc:task-files-organize` THE MAGNIFIC RULE), named after the node. Download on the Mac with `curl` in Bash, which uses his Mac's own network (29 Oct 2026).
+- `DOWNLOAD` MEANS MAC PLUS FIGMA (20 Oct 2026, his words). The frames are the ones he names, else every node marked Approved.
+  1. Drop each file already in the job's `1_VISUAL ASSET/From Magnific/`. Several versions of one item (v1, v2): only the newest, unless he names an older one (his words 23 Nov 2026). Nothing new: say so in one line and stop.
+  2. Save the rest in the next free `ROUND <nn>/` (audio too: `llllloc:task-files-organize` THE MAGNIFIC RULE), named after the node. Download with `curl` on the Mac.
   3. Place them in Figma: a new section beside the last style-frame section, one frame per picture (`llllloc:tool-figma` 1b and 1c for colour and place). Upload from his Mac with `curl` to the Figma upload link.
-  4. Never wait for his OK on this upload (20 Oct 2026, his words: for this do not wait for my ok): it is his standing OK for his own downloads into his own Figma file. Quote it in the chat before the `curl`. The Mac's safety check can still block it: then ask him once for `upload to Figma` and upload on his line.
+  4. Never wait for his OK on this upload (20 Oct 2026, his words). Quote it in the chat before the `curl`. The Mac's safety check can still block it: then ask him once for `upload to Figma` and upload on his line.
   5. Check the Figma frames are filled. Report the frames as file cards plus the Mac folder path (`llllloc:task-sending-files`), and the Figma link.
 - Never delete a node. Never rebuild his columns. Never re-run a node holding a result he has not rejected.
 - "Usage limit for this tool" or "not enough credits": stop all runs. Do not retry. Say it in one line. The nodes stay built.
@@ -33,7 +33,7 @@ The check: read the finished prompt and count the positional words. One present 
 
 ## REFERENCES ARE WIRES PLUS MENTIONS (20 Oct 2026)
 
-A plate reaches a generator only through a connection. Magnific's own guide (`guides_get('spaces')`, read 20 Oct 2026): a mention needs its connection, and a connection that feeds the prompt needs its mention.
+A plate reaches a generator only through a connection. Magnific's guide (`guides_get('spaces')`): a mention needs its connection, and a connection that feeds the prompt needs its mention.
 
 1. Create the generator with a short seed prompt. Its id comes back.
 2. `spaces_add_connection`: each plate's `output` into the generator's `reference` port. All connections in one call.
@@ -52,23 +52,23 @@ A plate reaches a generator only through a connection. Magnific's own guide (`gu
 
 Name shape: `CODE-CAT-NN_Word`, ASCII, 22 characters or fewer. `CODE` is the project code. `CAT` is the moodboard category: LT light, CG grade, CO costume, CA cast, EN environment, EL element or product, CM camera, TX texture. Example: `HXL-LT-06_Lighting`. Past 22 characters the name truncates inside the mention. Use the same name the plate carries in his moodboard folder.
 
-## RULE 4 — THE 2-NODE LINEUP (31 Oct 2026, replaces the 4-model draft lineup)
+## RULE 4 — THE 3-NODE DRAFT LINEUP (13 Nov 2026; SD 1K 27 Nov)
 
-Every image frame runs on these two nodes, unasked (31 Oct 2026, his words: "replace the old gpt with gpt sunbrust please remember it next time"). No plain GPT, no Seedream, no Nano Banana Pro. One panel per frame, two nodes in it, left to right in this order:
+Every image frame runs on these three draft nodes, unasked (his words, 13 and 27 Nov 2026). One panel per frame, three nodes in it, left to right in this order:
 
 | Model | Slug | Settings |
 |---|---|---|
-| GPT 2.5 Sunburst | `gpt-2-mini` | Variant sunburst, Quality Low, 1K. Never High or Max quality. |
+| Seedream 5.5 | `seedream-5-5` | 1K (no quality switch). 2K only for a final or on his word. |
+| GPT 2.6 Sunburst | `gpt-2-6` | Variant sunburst, Quality Low, 1K, Thinking HIGH (his fix 13 Nov 2026). |
 | Nano Banana 2.1 | `imagen-nano-banana-2-1` | 1K |
 
-- Another model, size or quality only when he names it, and only for that job. "GPT only" or "chat gpt low 2k" from him means one GPT node, Low, 2K, for that job.
-- Each node gets its OWN prompt, written for that model in `llllloc:task-prompt` (19 Oct 2026, his words: each model should have its own prompt). Content locked across the nodes, shape fitted to each.
-- Naming trap: `imagen-nano-banana-2` is Nano Banana PRO, out of the lineup. Nano Banana 2.1 is `imagen-nano-banana-2-1`. The old Nano Banana 2 (`imagen-nano-banana-2-flash`) is out too.
-- The model goes in `data.mode` as its slug, never `auto`. Four Nano Banana slugs look alike (`-2`, `-2-1`, `-2-flash`, `-2-lite`), so read the model back on the node.
-- Variants (Sunburst, Flare) exist only on GPT 2.5. GPT 2 (`gpt-2`) has no variants. "GPT" or "chat gpt" with no number means GPT 2.5.
-- QUALITY AND VARIANT ARE SET AT CREATE TIME (20 Oct 2026, variant 31 Oct 2026). A GPT node made without a quality runs at Medium (G1 Run GPT v2, he caught it). Every `spaces_create_node` call for a GPT node carries `data: {mode: "gpt-2-mini", variant: "sunburst", quality: "low", resolution: "1k"}`. The read-back shows neither quality nor variant, so a missing one there proves nothing. The check is the create call itself: no `quality: "low"` or `variant: "sunburst"` in it, build the node again. After the run, read the variant on the render with `creations_get` (`metadata.variant`). A duplicated node inherits its source's settings, so check every copy too.
+- Another model, size or quality only when he names it, for that job only. "GPT only" or "chat gpt low 2k" means one GPT 2.6 node, Low, 2K.
+- Each node gets its OWN prompt, written for that model in `llllloc:task-prompt` (19 Oct 2026, his words). Content locked across the nodes, shape fitted to each.
+- The model goes in `data.mode` as its slug, never `auto`. Naming traps: `imagen-nano-banana-2` is Nano Banana PRO, `-2-flash` the old NB2, `gpt-2-mini` the old GPT 2.5 — all out. Read the model back on the node.
+- Variants (Sunburst, Flare) exist only on the GPT 2.5 and 2.6 family; GPT 2 has none. "GPT" or "chat gpt" with no number means GPT 2.6.
+- QUALITY AND VARIANT ARE SET AT CREATE TIME (20 Oct 2026): a GPT node made without them runs at Medium (G1 Run GPT v2, he caught it). Every GPT create call carries `data: {mode: "gpt-2-6", variant: "sunburst", quality: "low", resolution: "1k", thinkingLevel: "high"}`. The read-back shows neither quality nor variant, so the check is the create call: one missing, build the node again. After the run, read `metadata.variant` with `creations_get`. A duplicated node inherits its source's settings: check every copy.
 - Aspect ratio: whatever HE set on his own node. Never change it. If the deck wants another shape, say so in one line. He crops in post.
-- The cost line: `GPT Sunburst Low 1K + NB2.1 1K, <n> frames, <n> nodes, <n> credits`.
+- The cost line: `SD5.5 1K + GPT 2.6 Sunburst Low 1K + NB2.1 1K, <n> frames, <n> nodes, <n> credits`.
 
 ## RULE 5 — PICK THE PLATES BY EYE, NEVER BY FILE NAME
 
@@ -82,42 +82,47 @@ His moodboard folders hold up to twenty plates each. Build a contact sheet per f
 
 ## RULE 6 — THE BOARD IS WRITTEN WITH THE spaces_* TOOLS (20 Oct 2026)
 
-The old board agent `spaces_edit` is gone (deprecated by Magnific, checked 20 Oct 2026). The board is written with `spaces_create_node`, `spaces_patch_node`, `spaces_add_connection` and `spaces_delete_connection`. Read Magnific's guide `guides_get('spaces')` once per thread before the first write.
+The old board agent `spaces_edit` is gone (20 Oct 2026). The board is written with `spaces_create_node`, `spaces_patch_node`, `spaces_add_connection` and `spaces_delete_connection`. Read Magnific's guide `guides_get('spaces')` once per thread before the first write.
 
 - Nodes before connections. Create every node first, then add every connection, then patch the prompts.
 - Every field goes in `data`: `patches: [{ nodeId, patch: { data: { prompt: '...' } } }]`. Never a JSON string.
 - Read each result. `ok: true` means that step is done; never repeat it. An error names what to fix: fix it and try once more. Still failing: say it is not done.
-- Ids from an earlier turn can be stale, because he edits the board. "Node not found" means a stale id: read the board again.
+- "Node not found" means a stale id from an earlier turn: read the board again.
 - Verify with `spaces_get_nodes`: name, model, size, connections. The read-back never shows quality or variant (rule 4).
-- A big `spaces_state` result is saved to a file: read it with a short script (node names, ids, positions), never by eye.
+- A big `spaces_state` result is saved to a file: read it with a short script, never by eye.
+- Never call `spaces_arrange_nodes`: it moves every node on the page (324 on 8 Nov 2026).
 - BOARD LAYOUT (19 Oct 2026, his words and screenshot: always organize them like this). One panel per frame, named after the frame (`G1 Jump-Run`, `KR03 Rare-Drop`). Inside it, the lineup nodes in one row, left to right in the RULE 4 order (or the models he named, in his order). Rows stack top to bottom in frame order, 160 apart. Build it with `spaces_create_node`: first the panel (`nodeType: panel`), then each generator with `layout.groupId` set to that panel and `relativeToNodeId` the node before it, `direction: right`. PLATES AND GENERATORS ALIGN (31 Oct 2026, his marked screenshot: always): plates panels sit left of their row, every RIGHT edge on one vertical line. Generator panels: every row's first panel has its LEFT edge on a second line, 200 right of the first. All plates panels are purple (`#2B192D`), generator panels `#16222F`. Other hex shows blue. No nested panels. Old versions move out of the panel, renamed `OLD ...`.
 - EVERY BATCH IS ITS OWN GROUP (31 Oct 2026, his words: each batch in a different group node so i can review better). A new batch of prompts for a frame or person never joins an old panel. It gets a new panel in the same row, right of the row's last panel, named `<row name> Batch <n>`, same colour. Create it with `layout.relativeToNodeId` on that last panel, `direction: right`, `alignment: start`, its nodes with `layout.groupId` in the same call, chained `right`. Unchained, 5 or more nodes wrap to 2 lines.
-- The board runner can fail instantly: `spaces_run` returns `completed_with_errors` after a second or two. GPT nodes fail most. A second failure is the only case for the API (rule 1): the same prompt through `images_generate` with the rule 4 settings, the results added back and renamed `<node name> RESULT`. The API takes references by position, so the prompt's `@names` become `@img1`, `@img2` in plate order.
-- More than about seven `images_generate` calls in one block can fail with "Not enough credits" while the balance is full. Send a big batch in groups of six or fewer.
+- The board runner can fail at once (`spaces_run` returns `completed_with_errors`), GPT nodes most. A second failure is the only case for the API (rule 1): the same prompt through `images_generate`, rule 4 settings, results added back as `<node name> RESULT`. The API takes plates by position: `@names` become `@img1`, `@img2` in plate order.
+- Send `images_generate` in groups of six or fewer: seven or more in one block can fail with "Not enough credits" on a full balance.
 
 ## RULE 7 — A NEW PROMPT ALWAYS GETS A NEW NODE (9 Sep 2026)
 
 A node is a version. Overwriting one leaves the old picture under a prompt that never made it. New frame or new version: create a fresh node with the rule 4 settings, then wire and prompt it (REFERENCES). His template nodes stay untouched. The node name carries the version when there is more than one: `FR 03 GPT v2`. An old version is renamed `OLD ...` and moved aside, never deleted. A node he duplicated by hand copies the prompt text and settings, not the connections: wire it again before it runs.
 
-## RULE 8 — A NEW VERSION IS A FRESH PROMPT, NEVER A PAST RENDER (20 Oct 2026)
+## RULE 8 — FRESH PROMPT, NEVER A GENERATED FRAME AS A PLATE (20 Oct, 9 Nov 2026)
 
-Each edit saves the picture again, so grain and blur pile up (20 Oct 2026, his words: the texture got worse after each edit). And he wants each version made new (20 Oct 2026, his words: create the pic again by fresh prompt, not by attaching past generated pic). Every new version is a fresh, full prompt that folds in all his notes so far. Only the source plates are wired: the character sheet, the world or product plate, his own references. Never a past render of the same frame. An edit of a past render runs only when he asks for an edit by name; then it wires the clean master, never an edit of an edit, and ends with texture lines: a fresh, clean first-pass render matching the master's surfaces, with no added noise, grain, blur, smudging, compression marks, over-sharpening or extra contrast. First used on LBT-OPEN_Amber-Cabinet_GPT_v3 and v4.
+Every AI pass loses quality: grain, blur and colour drift pile up (his words, 20 Oct and 9 Nov 2026). A new version, a variant, a re-do or a character swap is a fresh, full prompt with all his notes, wired with source plates only: sheets, world or product plates, his own references. Never a generated frame, not even an approved one of another frame. Only his words "edit this image" open an edit: wire that clean master, never an edit of an edit, and end with texture lines (clean first-pass surfaces, no added noise, grain, blur, smudging, compression marks, over-sharpening or extra contrast).
+CHECK before each run: every wire comes from a sheet or a source plate. A generated frame on a wire without his "edit" word: unwire it, rewrite the prompt fresh, check again.
 
 ## RULE 9 — RELIGHT AND GRADE: NB2.1 PLUS A PROMPT (7 Nov 2026, his words: use this method as the main one)
 
 New light or the brief's grade: one fresh NB2.1 node per frame that edits the finished frame, the client's photo of that scene wired for light only. Never the Relight node: it redraws the scene (4 of 4 broke). Prompt shape and checks: `llllloc/4_Lessons/Programs/Magnific/relight-nb21-prompt.md`.
 
+## RULE 10 — 4K: NB2.1 4K WITH EVERY SOURCE PLATE
+
+Only on 4K, remaster or redo in 4K; "upscale" = `llllloc:task-upscale` (his words 27 Nov 2026). One fresh NB2.1 4K node edits the approved picture, wired with the high-res cloth packshots, the sheet and head crop, never the Upscale tool. "Redo these in 4K" (9 Nov 2026, his words): duplicate the marked nodes, set the copies to 4K, run the copies. Prompt shape: `llllloc/4_Lessons/Programs/Magnific/upscale-4k-nb21.md`.
+
 ## THE ORDER THAT WORKS
 
-1. Prompts first, in `llllloc:task-prompt` (load it if it is not loaded): one fitted prompt per model per frame, two per frame for the lineup.
+1. Prompts first, in `llllloc:task-prompt`: one fitted prompt per model per frame (the lineup, plus any model he named for this job).
 2. Read the board. Find his own generator node per model. That is the pattern.
 3. Pick the plates by eye off contact sheets.
 4. Upload, then put the plates on the board as named creation nodes (rule 3).
-5. Per frame: a NEW panel for this batch, never an old one (RULE 6 EVERY BATCH), then the fresh lineup nodes inside it with the rule 4 settings and seed prompts. Never reuse a node that ran. A new version is a fresh prompt with source plates only (rule 8).
-6. Wire the plates, then patch the full prompt with its mentions (REFERENCES).
-7. A model he named for this job, outside the lineup: repeat in full for it (rule 4).
-8. Read every node back: mentions equal connections, no `<p>` in the text, the right slug and size, and every GPT create call carried the rule 4 settings. One missing: go back to step 5 for that node.
-9. RUN every node on the board (rule 1). A node that fails twice is the only one that runs through `images_generate`.
-10. Report in one line: what is on the board, the settings, what it cost. Then stop (RULE 1).
+5. Per frame: a NEW panel for this batch (RULE 6), fresh lineup nodes in it with the rule 4 settings. Never reuse a node that ran.
+6. Wire source plates only (RULE 8 CHECK), then patch the full prompt with its mentions (REFERENCES).
+7. Read every node back: mentions equal connections, no `<p>` in the text, the right slug and size, and every GPT create call carried the rule 4 settings. One missing: back to step 5 for that node.
+8. RUN every node on the board (rule 1), only after the prompt patch returned `ok: true`, never in the same tool block as the patch: a refused patch still lets the run fire on the seed prompt (12 and 13 Nov 2026, about 685 credits lost). A node that fails twice is the only one that runs through `images_generate`.
+9. Report in one line: what is on the board, the settings, what it cost. Then stop (RULE 1).
 
-Deeper cases live in `llllloc/4_Lessons/Programs/Magnific/`. List it and read only the file that matches the job (16 Oct 2026, his words: read only the lesson that is needed).
+Deeper cases: list `llllloc/4_Lessons/Programs/Magnific/` and read only the file that matches the job (16 Oct 2026, his words).

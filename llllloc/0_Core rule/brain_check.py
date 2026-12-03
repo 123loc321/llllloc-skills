@@ -116,7 +116,7 @@ amd = os.path.expanduser(s.get("autoMemoryDirectory", ""))
 say("PASS" if os.path.realpath(amd) == os.path.realpath(MEMORY) else "FAIL", f"autoMemoryDirectory = {s.get('autoMemoryDirectory')}"
     + ("" if os.path.realpath(amd) == os.path.realpath(MEMORY) else ": run setup_mac.py"))
 hooks = json.dumps(mp["plugins"][0].get("hooks", {}))
-for word, what in [("llllloc:router", "router hook names llllloc:router"), ("git-pull", "session start pulls from GitHub"),
+for word, what in [("router-echo", "router hook (router-echo, names llllloc:router in llllloc_hooks.py)"), ("git-pull", "session start pulls from GitHub"),
                    ("core-rule", "session start prints the core rule outside the brain"), ("delete-guard", "delete guard"),
                    ("research-guard", "research guard"), ("stop-check", "stop check"), ("impeccable_hook", "impeccable hook")]:
     say("PASS" if word in hooks else "FAIL", f"plugin hook: {what}")
@@ -126,6 +126,10 @@ for sp in [os.path.join(BRAIN, ".claude/settings.json"), os.path.join(BRAIN, ".c
     if os.path.isfile(sp) and re.search(r"llllloc_hooks\.py|impeccable_hook\.py|llllloc:router", json.dumps(json.load(open(sp)).get("hooks", {}))):
         twice.append(sp)
 say("FAIL" if twice else "PASS", "no llllloc hook also in a settings file" + (f" (fires twice): {twice}" if twice else ""))
+if os.path.isdir(os.path.join(BRAIN, ".git")):  # his copy: Fable advisor in every session (23 Nov 2026)
+    us = os.path.expanduser("~/.claude/settings.json")
+    adv = json.load(open(us)).get("advisorModel") if os.path.isfile(us) else None
+    say("PASS" if adv else "WARN", f"advisor = {adv or 'off'}" + ("" if adv else ": run setup_mac.py, or /advisor fable"))
 
 # 5. Old names left in live rule files (history files are skipped).
 old = re.compile(r"anthropic-skills:llllloc|(?<![\w/.-])llllloc-(?:task|tool|project|references)-[a-z-]+")

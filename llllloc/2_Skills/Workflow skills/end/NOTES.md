@@ -13,3 +13,8 @@ STEP 5: when learn ran in the thread, WRAP-UP and the STEP 3 workflow lesson are
 - 261106: STEP 6 3b = Drive backup script instead of media.py save; GitHub holds only the plugin (his words).
 - 261106: STEP 6 3b: no Drive backup at end, it is weekly (his words).
 - 261107: core rule folder renamed 1_Core rule -> 0_Core rule (his words: core rule listed first).
+- 2026-11-18: suggestions queue (his go 13:24): end STEP 5 queues the END STUDY suggestions instead of installing trims; STEP 3 lesson fixes go to the queue; Queue reply line.
+- 2026-11-18 (his ask 13:45): no cap on queued findings; each one a card he can read.
+- 2026-11-21: NESTED SESSIONS 1: his end in the lead ends every child without asking; forked sessions skipped; other permission mode switched first. STEP 7 check: no linked child open before the Logged line.
+- 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.
+- 2026-11-29: LEAN TEST for every source of rules, queue.py gate (passes, replaces). Old/261129_before_lean-workflow.

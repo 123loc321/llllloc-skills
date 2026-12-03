@@ -15,3 +15,7 @@
   - X (opencli twitter search, 3 queries, 15 posts): no video-study method and no background replacement tutorial. One small find: "Ghetto Scopez", free browser scopes for Resolve on any monitor (blog.vidarandersen.com, 24 Oct 2026, 0 likes, unverified). Changed nothing.
 - 28 Oct 2026: shot finder upgrade. TransNetV2 1.0.5 (cpu) runs beside PySceneDetect adaptive; keep the union, eye-check cuts only one tool found. Test on WESTPOINT_MANIFESTO_V4 (87 s): 29 shared cuts to the frame, TransNetV2 alone lost 3 of 33 hard cuts, PySceneDetect alone lost 8 of 8 dissolves and added 7 false cuts.
 - 29 Oct 2026: Mac-first for the Code tab (round 77). Cloud paths, device tools, Remote Control handovers and save cards replaced by Mac paths, file cards and the Desktop round folder. His yes in the migration session.
+- 10 Nov 2026: the `--cookies opera` line checked, kept, reason added. yt-dlp reads Opera's logins clean, cannot decrypt Ego Lite's.
+- 14 Nov 2026: study_video.py: caption times read with or without hours (proposal D, Cosmos review), a video with no sound track says so instead of a whisper error (his ok, research speed plan fix 11). Old in Old/261114_before_research-speed.
+- 2026-11-24: whisper now uses the --lang given (was fixed to en, so Vietnamese videos came back in English). Found by the llllloc:task-script-vn test. Old copy in Old/261124_before_whisper-lang/.
+- 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.

@@ -1,11 +1,11 @@
 ---
 name: end
-description: "Closes a Code tab session in his brain folder in 7 steps. Runs only when he types llllloc:end or sends only the word end. Rewrites STATE.md, writes the ten-part handoff, files the lesson, tends the research cache, runs the workflow WRAP-UP, delivers the handoff as a file card, saves and pushes the brain to GitHub, then titles the session with its Logged line and marks it done."
+description: "Closes a Code tab session in his brain folder in 7 steps. Runs only when he types llllloc:end or sends only the word end. Rewrites STATE.md, writes the ten-part handoff, files the lesson, tends the research cache, queues the workflow suggestions, delivers the handoff as a file card, saves and pushes the brain to GitHub, then titles the session with its Logged line and marks it done."
 ---
 
 # /end — STATE, the handoff, the cache, the wrap-up, the Logged line (7 steps, 16 Oct 2026, FOLDERS v19, Mac first 29 Oct 2026)
 
-Runs only when he types `/end`, sends a message that is only the word `end` (2 Oct 2026), or the lead session passes his `end` (NESTED SESSIONS), at the end of a thread. Never on its own. Never mid-thread. `end` inside a longer sentence is not the trigger.
+Runs only when he types `/end`, sends a message that is only the word `end` (2 Oct 2026), or the lead session passes his `end` (NESTED SESSIONS), at the end of a thread. Never on its own. Never mid-thread. A message that only asks to close the thread ("let's end here", "not now, let's end") counts as `end`. The word `end` inside a job sentence ("the end frame") is not the trigger.
 
 ## HARD STOPS
 
@@ -20,9 +20,9 @@ Core rule 17: once STEP 1 has the folder, send the STEP 2 writes, STEP 3 and STE
 
 ## NESTED SESSIONS (1 Nov 2026, tested on 7 sessions, his words: "can you send my "end" command to each of them?")
 
-A thread that started nested sessions ends them first, and itself last. Check with `mcp__ccd_session_mgmt__list_sessions` `{"linked": true}`.
+A thread that started nested sessions ends them first, and itself last. Check with `mcp__ccd_session_mgmt__list_sessions` `{"linked": true}` before STEP 1.
 
-1. Only on his word. Send one child `end` with `SendMessage`, quote his words, and wait for its report. Then the next child. Never two at once: a child's end once wrote over the parent's DECISIONS and FEEDBACK-LOG.
+1. His `end` in the lead covers every child it started, without asking (21 Nov 2026, his words: "why didn't you end small nested session under?"). A session he forked himself is skipped. A child in another permission mode is switched to the lead's mode first. Send one child `end` with `SendMessage`, quote his words, and wait for its report. Then the next child. Never two at once: a child's end once wrote over the parent's DECISIONS and FEEDBACK-LOG.
 2. The message tells each child: write only your lane state file and your own handoff, put lines for STATE, DECISIONS and FEEDBACK-LOG in part 11 of the handoff, and do not save the project.
 3. A child that gets this message skips the shared files in STEP 2 and adds that part 11. It still titles itself and marks itself done.
 4. The lead last. It saves the project once, reads every child's part 11, merges those lines in its own STEP 2, moves the older handoffs to `Old/`, and is the only one that pushes to GitHub (STEP 6).
@@ -80,6 +80,7 @@ The folder name is the index. Pick the folder by what the lesson is about. Check
 | A MODEL: GPT, Seedream, Kling, Midjourney, Nano Banana, Seedance, Minimax, Recraft | `llllloc/4_Lessons/Prompts/<Model>/<task>.md` |
 | A KIND of work, not tied to one model | `llllloc/4_Lessons/Prompts/Shared/<task>.md` |
 | A PROGRAM: Magnific, Figma, Premiere Pro, After Effects, Cavalry, Illustrator, Soundly | `llllloc/4_Lessons/Programs/<Program>/` |
+| SIDE SESSIONS: briefs, shared files, messages between them | `llllloc_workflow/1_Lessons/Side sessions.md` |
 | HOW A SESSION RUNS: a rule, a habit, a skill, a cascade | `llllloc_workflow/1_Lessons/Lessons_Workflow.md` |
 | A CODE JOB: the rule a mistake bought | the job's `_CLAUDE/7_Lessons/LESSONS.md`, one line |
 
@@ -89,7 +90,7 @@ A prompt lesson goes in one file per kind of task, named in plain words: `head-s
 
 A prompt that beat the best one replaces it under Best prompt so far. The old one moves under Worked.
 
-`Lessons_Workflow.md` is the exception to the one line. Append a short dated section: what happened, and the rule it bought. Never rewrite what is already there. When the thread taught nothing, write nothing. A workflow lesson ends in one of three ways only (21 Oct 2026): the rule goes into the skill that owns it, a new message goes into the test set (`llllloc:task-skill-creator` kit, `TESTSET.md`), or "no change". A lesson whose fix is a skill line gets that line in the same pass.
+`Lessons_Workflow.md` is the exception to the one line. Append a short dated section: what happened, and the rule it bought. Never rewrite what is already there. When the thread taught nothing, write nothing. A workflow lesson ends in one of three ways only (21 Oct 2026): it goes where `llllloc:task-learn` THE LEAN TEST sends it, a new message goes into the test set (`llllloc:task-skill-creator` kit, `TESTSET.md`), or "no change". A lesson whose fix is a file change goes to the queue in STEP 5, and the section names its Q number (18 Nov 2026).
 
 A lesson is what HIS render or HIS session taught. What a search found is not a lesson. It goes to the cache, STEP 4.
 
@@ -107,11 +108,11 @@ The cache is `llllloc/5_Research cache/` for universal findings (`INDEX.md` name
 
 Edit in place with a short python read-modify-write in Bash, never by retyping a file. Nothing to change: write nothing, say `Cache: unchanged`. Otherwise say `Cache: +n, -m`.
 
-## STEP 5 — WRAP-UP: REVIEW THE WORKFLOW
+## STEP 5 — WRAP-UP: QUEUE THE WORKFLOW SUGGESTIONS (18 Nov 2026, his words)
 
-Load `llllloc:task-workflow-best-practices` and run its WRAP-UP mode on this thread. That skill owns the six questions, the trim rules, the caps and the channel for each change (8 Oct 2026). Note what loaded but was not used. Install every trim in the same pass: the skill's Mac master (`llllloc:task-skill-creator` rule 2, it goes up in STEP 6), the core rule file, the workflow section. Never leave a review item as a note only. Nothing to trim: write `Workflow: nothing to trim` and move on. When `learn` ran in this thread, this step and the workflow lesson of STEP 3 are done: write `Workflow: see learn` and move on (22 Oct 2026).
+Load `llllloc:task-learn` and run its END STUDY on this thread: the quick scan, the six WRAP-UP questions of `llllloc:task-workflow-best-practices`, every real finding through THE LEAN TEST there: a lesson is written now, a rule for every job becomes a card, no cap. A repeat merges, never stacks. Nothing is installed here: a trim, a skill line, a rule, a hook or a memory note waits for his tick on the review page. The one exception: a change he ordered in words during the thread is done at once, never queued. Note what loaded but was not used. Nothing found: write `Workflow: nothing to queue`. When `learn` ran in this thread, write `Workflow: see learn` and move on (22 Oct 2026).
 
-In the reply, the review is six lines at most: what was cut, what was added, where, and which answer wasted tool calls or skipped research.
+In the reply, one line: `Queue: +<added>, <merged> merged, <open> open, <n> lessons filed`. At 10 or more open, add: `Your review page is waiting: say build my review page.`
 
 ## STEP 6 — DELIVER THE HANDOFF, THEN SAVE TO GITHUB (6 Nov 2026, his words: GitHub is the master)
 
@@ -123,7 +124,7 @@ In the reply, the review is six lines at most: what was cut, what was added, whe
 
 ## STEP 7 — THE LOGGED LINE, THEN TITLE AND MARK DONE (28 Oct 2026, his words)
 
-The LAST line of the reply, nothing after it: `Logged_<Project>_<what this thread did>`, matched to the real work, like `Logged_Honda XL250R_character prompt`. Same turn, Claude: `mcp__ccd_session_mgmt__set_session_title` to that line, then `mcp__ccd_sidebar__mark_completed` (both tested 29 Oct 2026). Several sessions of one job: each gets its own line, title and mark (NESTED SESSIONS).
+The LAST line of the reply, nothing after it: `Logged_<Project>_<what this thread did>`, matched to the real work, like `Logged_Honda XL250R_character prompt`. Same turn, Claude: `mcp__ccd_session_mgmt__set_session_title` to that line, then `mcp__ccd_sidebar__mark_completed` (both tested 29 Oct 2026). Several sessions of one job: each gets its own line, title and mark (NESTED SESSIONS). Check before the Logged line: `list_sessions` `{"linked": true}` shows no child still open. One is: go back to NESTED SESSIONS 1.
 
 ## RESTART MESSAGE (core rule 13)
 

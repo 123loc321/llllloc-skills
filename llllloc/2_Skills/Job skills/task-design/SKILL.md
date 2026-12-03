@@ -7,7 +7,7 @@ description: "Design craft and visual judgment on any design task in any program
 
 Craft that holds on every project in every program. A job's numbers live in its project folder. A program's mechanics live in its own skill or lessons folder (RULE 6). Runs only when he types its name or `/llllloc:router` picks it. His art notes open only through `/fundamental`. One exception: `llllloc/6_Fundamental knowledge/visual-library/MASTER-STYLE-PROFILE.md` may be read on any design job.
 
-THE SPINE OF A DESIGN JOB, in order: RULE 6 read, RULE 13 research, RULE 0 direct, RULE 4 three or four rendered directions of the piece and he picks. EXPLORING NEEDS NO DESIGN SYSTEM (22 Oct 2026, his words: it can be skipped while we still explore the direction). Once he picks a direction and before it rolls out, no `DesignSystem_<Name>_V<N>.md` means `llllloc:task-design-system` writes it, then build the whole job on the system, RULE 1 self-review, RULE 12 fat trim, RULE 11 deslop. `llllloc:impeccable` rides along on every step (RULE 14). Rolling a direction out with no design system is the failure this file prevents (30 Sep 2026). Reviewing or improving an existing interface without changing its identity runs `references/design-audit.md` instead of the spine.
+THE SPINE OF A DESIGN JOB, in order: RULE 6 read, RULE 13 research, RULE 0 direct, RULE 4 four rendered directions (two usual, two from Stageshow) and he picks. EXPLORING NEEDS NO DESIGN SYSTEM (22 Oct 2026, his words: it can be skipped while we still explore the direction). Once he picks a direction and before it rolls out, no `DesignSystem_<Name>_V<N>.md` means `llllloc:task-design-system` writes it, then build the whole job on the system, RULE 1 self-review, RULE 12 fat trim, RULE 11 deslop. `llllloc:stageshow` is the base (RULE 15) and `llllloc:impeccable` rides along on every step (RULE 14). Rolling a direction out with no design system is the failure this file prevents (30 Sep 2026). Reviewing or improving an existing interface without changing its identity runs `references/design-audit.md` instead of the spine.
 
 ## READ ONE FILE PER STEP
 
@@ -73,9 +73,9 @@ BEST NEXT REVISION: <one specific move>
 
 Every build ends with a screenshot, a render or an export at final size. Open a reference plate full size before describing it. Position display type by its ink, not its box. Proof the WORST case: the brightest plate, the longest body, the widest ratio, the most items.
 
-## RULE 3 — DESIGN THE RUN, NOT THE PAGE. RULE 4 — THREE OR FOUR DIRECTIONS, RENDERED, THEN HE PICKS
+## RULE 3 — DESIGN THE RUN, NOT THE PAGE. RULE 4 — FOUR DIRECTIONS, RENDERED, THEN HE PICKS
 
-Never accept the first arrangement. Render three or four directions, he picks. Read `references/directions-and-runs.md` in full before any option set and before any run of more than three pages.
+Never accept the first arrangement. Render four directions, he picks: two made the usual way, two copied from the closest Stageshow gold examples and restyled to the job (RULE 15, his words 23 Nov 2026). Read `references/directions-and-runs.md` in full before any option set and before any run of more than three pages.
 
 ## RULE 5 — HOW A TOOL BEHAVES IS A FACT, NOT A GUESS
 
@@ -96,7 +96,7 @@ The order of authority: what he says in this message, then `VISUAL-PREFERENCES.m
 
 ## RULE 7 — THE CRAFT LIBRARY
 
-Read `references/craft-library.md` in full before any build. It holds the style vocabulary, his case system, and the numbers for spacing, type, color, surface, motion and microcopy.
+Read `references/craft-library.md` in full before any build. It holds the style vocabulary, his case system, the icon rule (Phosphor first, 14 Nov 2026), and the numbers for spacing, type, color, surface, motion and microcopy.
 
 ## RULE 8 — WORKING WITH `llllloc:task-prompt`
 
@@ -134,6 +134,15 @@ The router loads `llllloc:impeccable` (Paul Bakaus, Apache 2.0) with this skill 
 4. Anything with no code (Figma, a deck, a poster in a design app, a key visual, a board): its principles and reference files only. Skip its engine, `init`, `live` and `generate`.
 5. When it disagrees, his words and locked numbers win, then this skill, then impeccable. Say which rule you set aside.
 6. Before handoff, always: `detect` came back clean (point 3, code only) and `references/deslop-and-trim.md` was read and applied (RULE 11, RULE 12). A job without both is not finished (chain test, 16 Oct 2026: one run skipped the deslop pass).
+
+## RULE 15 — STAGESHOW IS THE BASE (23 Nov 2026, his words: "use this as base for every design + motion in everything")
+
+The router loads `llllloc:stageshow` (MIT) on every design job, in every program.
+1. Before any build, read its `references/craft.md` and `references/framing.md`. Missing: say "stageshow files missing".
+2. Two of the four RULE 4 directions start as a copy of the closest gold example in `examples/`. Copy its layout, crop, hierarchy, spacing and motion, never its look: colours, fonts, icons, radius and surfaces take the job's direction, DesignSystem file and brand (his words: "must modify its color, font, appearance to follow the current direction of the job").
+3. Filming a gold: the shared workspace, `references/stageshow-workspace.md`.
+4. Code (UI, website, app, product demo): the full workflow, its kit, then film and pass `--gate`. Figma, a deck, a poster: rebuild the filmed gold in that program.
+5. Order when they disagree: his words and locked numbers, the job's DesignSystem file and brand, this skill, Stageshow, then impeccable. Say which rule you set aside.
 
 ## DELIVERY
 

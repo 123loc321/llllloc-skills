@@ -14,6 +14,7 @@ Built from the 5 Nov 2026 cleanup: 387 GB free at the start, about 700 GB once h
 4. **Check who uses it before you list it as safe.** A model, cache or app another tool needs stays: run `scripts/scan.sh`, then read the KEEP list in mac-map.md. On 5 Nov 2026 he asked to remove Ollama, but Cotabby's Rewrite runs on it (`ollama list`, `ps`).
 5. **An open app keeps its cache.** Check `ps` first. After Effects, Premiere, Media Encoder, SELECTS or Claude open: skip their caches, or ask him to quit the app.
 6. **Prove every claim.** Sizes come from `du` and `df` this turn. "Safe" comes from a check: the zip's files exist unzipped, the copy exists on the drive with the same size, the app is not installed. No check: the line goes to HIS CALL.
+7. **Never touch `~/Desktop/Path_Finder_26_1_10_TNT.iso`** (21 Nov 2026, his words: "never delete the one Path_Finder_26_1_10_TNT.iso in my desktopfolder, make it a rule"). Not on any list, not in SAFE or HIS CALL, not moved, renamed or copied away, even when he says "remove all" or "clean the Desktop". `scripts/trash.sh` refuses it. Only his own words naming this file can change this rule.
 
 ## STEPS
 

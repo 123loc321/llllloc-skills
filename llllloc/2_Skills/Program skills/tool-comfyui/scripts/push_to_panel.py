@@ -7,7 +7,7 @@ Panel layout: workflows/<Client>/<Job>/<Model>/ holds the latest version of each
 workflows/<Client>/<Job>/<Model>/_Old versions/ the older ones, workflows/_DELETE/ the strays.
 After the push, older versions of the same workflow move to _Old versions. Nothing is deleted.
 """
-import json, os, re, sys, urllib.parse, urllib.request
+import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 SECRETS = os.path.expanduser("~/Library/Application Support/comfy-cli/secrets.json")
 OLD = "_Old versions"
@@ -46,6 +46,21 @@ if __name__ == "__main__":
     if "nodes" not in wf:
         sys.exit("Not a UI-format workflow (no 'nodes'). The panel cannot open an API-format file.")
 
+    # The cloud panel shows widgets_values_named, a hidden copy that can hold an older job's values
+    # (25 Nov 2026). Refuse the push when it disagrees with the API file beside this UI file.
+    api_path = src.replace("_comfy-ui.json", "_api.json")
+    if api_path != src and os.path.exists(api_path):
+        api = json.load(open(api_path))
+        bad = [f"node {n['id']} {k}: panel {str(v)[:40]!r} vs run {str(api[str(n['id'])]['inputs'][k])[:40]!r}"
+               for n in wf["nodes"] if str(n["id"]) in api
+               for k, v in (n.get("widgets_values_named") or {}).items()
+               if k in api[str(n["id"])]["inputs"] and api[str(n["id"])]["inputs"][k] != v]
+        if bad:
+            sys.exit("NOT PUSHED. Hidden panel values differ from the run file:\n" + "\n".join(bad))
+        print("hidden values match", os.path.basename(api_path))
+    else:
+        print("WARNING: no _api.json beside the UI file, hidden values not checked")
+
     target = f"{folder}/{name}.json"
     print(call(f"/api/userdata/{q('workflows/' + target)}?overwrite=true&full_info=true", "POST",
                json.dumps(wf).encode())[:200])
@@ -55,7 +70,13 @@ if __name__ == "__main__":
         d, f = os.path.split(path)
         s, v = stem_version(os.path.splitext(f)[0])
         if d == folder and s == stem and v < ver:
-            move(path, f"{folder}/{OLD}/{f}")
+            try:
+                move(path, f"{folder}/{OLD}/{f}")
+            except urllib.error.HTTPError as e:
+                if e.code != 409:
+                    raise
+                f = f"{os.path.splitext(f)[0]}_{time.strftime('%y%m%d-%H%M%S')}.json"  # the name is already there: keep both
+                move(path, f"{folder}/{OLD}/{f}")
             print("moved to _Old versions:", f)
 
     print("IN PANEL" if target in listing() else "NOT LISTED", target)

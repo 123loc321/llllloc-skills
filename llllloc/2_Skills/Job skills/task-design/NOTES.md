@@ -4,3 +4,6 @@
 
 24 Oct 2026: RULE 14 point 1: say "impeccable files missing" when craft-floor.md is absent.
 - 29 Oct 2026: Mac-first for the Code tab (round 77). Cloud paths, device tools, Remote Control handovers and save cards replaced by Mac paths, file cards and the Desktop round folder. His yes in the migration session.
+- 14 Nov 2026: icons are Phosphor first (master rule ICONS in task-design references/craft-library.md); his words in Your words.md.
+- 2026-11-23: RULE 15 STAGESHOW IS THE BASE added, spine line names it (his words: use this as base for every design + motion in everything).
+- 2026-11-23: RULE 4 now four directions, two usual and two from Stageshow restyled to the job; RULE 15 rewritten; workspace steps in references/stageshow-workspace.md (his words).

@@ -60,4 +60,4 @@ Name the task first, then read its one file.
 
 ## THE REPLY
 
-A SHEETS turn: the sheets, the trade-offs, the question. A WRITE turn: the path, the five numbers that define the system (ground, accent, display face, grid step, signature), what was rejected, one line on what builds next. Then core rule 9's two lines.
+A SHEETS turn: the sheets, the trade-offs, the question. A WRITE turn: the path, the five numbers that define the system (ground, accent, display face, grid step, signature), what was rejected, one line on what builds next. Then the end lines of router STEP 4.

@@ -8,11 +8,11 @@ description: "The task rules for every creative job in llllloc: how a project op
 Loads once per thread. Compacting: core rule 13.
 
 ## 1. THE START OF A JOB
-1. Read only the project's row in `llllloc/3_Project maps/Project map_Creatives.md`. Take the folder path and every link from that row. Never build a Figma or Magnific URL from an ID.
-2. Find the Claude folder with `ls -d "<full path from the row>"/*/*_CLAUDE`. No access step: the session runs on his Mac (29 Oct 2026). A `/Volumes/` path that does not list: the drive is not plugged in. Stop and tell him to plug it in. Never ask him to attach a folder.
+1. Read only the project's row in `llllloc/3_Project maps/Project map_Creatives.md`. Take the folder path and every link from that row. Never build a Figma or Magnific URL from an ID. No row and a new project: `llllloc:task-create-new-project-folder` now, unasked (1 Dec 2026, his words).
+2. Find the Claude folder with `ls -d "<full path from the row>"/*/*_CLAUDE`. A `/Volumes/` path that does not list: the drive is not plugged in. Stop and tell him to plug it in. Never ask him to attach a folder.
 3. Read `*_CLAUDE/STATE.md` first, then the newest `HANDOFF_*.md` in `*_CLAUDE/0_Handoffs/`. No STATE yet: read `*_CLAUDE/PROJECT.md`. Then only the numbered folder the job needs.
-4. A place word (the deck, the Figma file, the board, the space) takes its link from the map row.
-5. Before a "waits for" item is carried on, check the newest source: the deck, the board, the feedback (31 Oct 2026).
+4. A place word (the deck, the Figma file, the board, the space) takes its link from the map row. A Figma row: no `_FIGMA.webloc` in `***_DESIGN FILES` means write it now (`llllloc:tool-figma` 12, 17 Nov 2026).
+5. Before a "waits for" item is carried on, or a client file is called missing, check the newest source: the deck, the board, the feedback, and the client's shared Drive (its map row) (31 Oct 2026; 11 Nov 2026 the client notice card was there, 9 Nov).
 
 ## 2. THE PROJECT FOLDER
 `*_CLAUDE/` holds STATE.md, PROJECT.md, DECISIONS.md, FEEDBACK-LOG.md (his and the client's exact words, one home) and WRAP-UP.md (at delivery) on top, then `0_Handoffs/` (newest 3, older in `Old/`), `1_Brief/`, `2_Research/` (facts, RESEARCH.md), `2_References/` (Claude's reference notes: the sheets, `_batches/`, Claude screenshots, frame indexes, all kept for good: `llllloc:references` GLOBAL RULES; two folders, his words, 17 Oct 2026), `3_Art Direction/`, `4_Story/`, `5_Prompts/` (decks and GENERATION-LOG.md), `6_Design/`, `7_Motion/`, `8_3D/`, `9_Post/`, `_DELETE/`. A folder appears the first time a file goes in. Only notes live in `*_CLAUDE`. Template: `llllloc/7_Templates/PROJECT-TEMPLATE/`. Animation files live in `*_PROJECT FILES/**_MOTION/<FILM>/`, state files in `**_MOTION/_STATE/`. Every other filing rule, and the FINAL CHECK after a reply that wrote, moved or made a file: `llllloc:task-files-organize`.
@@ -25,6 +25,9 @@ Research for THIS project is filed in `*_CLAUDE/2_Research/RESEARCH.md`, one dat
 - A file job: the calls that touch the file, plus the delivery calls (`llllloc:task-sending-files`). Nothing else.
 - No check-back agent, except `llllloc:task-judge` when he types or names it.
 - Any job that makes something gets the time and research it needs. Speed never cuts quality.
+- SCRIPT WHAT REPEATS (2 Dec 2026): a step that runs a second time in a job becomes a script in the job's Scripts folder that prints one line and reads back its change. The next round runs it.
+- LOOK SMALL (2 Dec 2026): a picture Claude reads is first scaled to 1000 px long side (`sips -Z 1000`) or cropped to the part to check. Full size only for a pixel check.
+- LIGHT SESSION (2 Dec 2026): at the start of a job, switch off for this session the connectors the job does not name (Premiere, ElevenLabs, Magnific, Unreal, Blender...) with `mcp__ccd_connectors__set_session_connector_enabled`; turn one back on when a step needs it.
 
 ## 4. PARALLEL CHATS ON ONE PROJECT (28 Sep 2026)
 - A message that names a project and a part ("continue a client, render part 2") makes this chat that part's LANE. Say it in one line: `Lane P2 of <project>.` Then run section 1 and read `**_MOTION/P<n>/_STATE/STATE-P<n>.md`. No stub there: create it from the P1 lane's shape.

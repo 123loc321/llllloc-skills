@@ -15,6 +15,15 @@ Lessons: list `llllloc/4_Lessons/Programs/Premiere Pro/`, and read only the file
 - Every sound is its own clip on the timeline, with its own level. Never bounce or mix several sounds into one WAV or one stem. Why: he trims, moves and levels each sound himself (a client, 18 Oct 2026: a mixed stem had to be redone as 113 clips).
 - One SFX track per family, named `SFX <FAMILY>` (examples: `SFX UI`, `SFX AIR`, `SFX LOW`, `SFX TYPING`). Adding audio tracks for SFX is allowed by default: `add_tracks` puts them at the bottom and moves no other track (premiere-mechanics.md, PLACE).
 
+## TYPING ON TEXT (11 Nov 2026, his own fix of every act on a client a client)
+
+- One sound for all typing: his typing cut `Typing_Act 1_03_48k.wav` (cut from his `Typing 02`), in `261031_a client_a client/3_SOUND ASSET/SFX/a client_SFX cuts/`. Copy it into the job and reuse it on every typed text. Never a different typing file per board.
+- Level -6 dB. When the typing plays at the same time as the voice: -8 dB. A small side label may stay at -12 dB.
+- Start 2 frames before the text's first key.
+- One clip per word or line, 0.6 to 1.0 s, long enough to cover the typing. Never the whole time the text is on screen, never to its exit. One layer only: his second layer only made up for a clip that was too short.
+- Every typed text gets typing, numbers and note cards too (his words: "number is its typed then need typing sound").
+- Pops and counters keep their levels (-20 to -22 dB).
+
 ## MUST HOLD (10 Oct 2026)
 
 Tick before the first write:

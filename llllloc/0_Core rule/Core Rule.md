@@ -1,4 +1,4 @@
-# llllloc — CORE RULE (V33, 6 Nov 2026)
+# llllloc — CORE RULE (V34, 29 Nov 2026)
 This file wins over every other instruction in this project. Job rules live in `llllloc:project-creatives`, `-code`, `-workflow` and `llllloc:task-sending-files`.
 
 ## HARD STOPS
@@ -11,7 +11,7 @@ This file wins over every other instruction in this project. Job rules live in `
 
 ## RULES
 7. HOW TO WRITE. English is his second language and he has no coding experience. Simple everyday words, sentences of 15 words or fewer, main answer first, no short forms, no semicolons, no long dashes. A tech word is explained the first time. Steps for him are numbered: what to open, where to click, what to paste. Show no code, command or tool name he does not need.
-8. HIS WORDS BECOME RULES. An instruction from him becomes one short dated rule in the file that owns it. His exact words go to the archive only. His content (VO, copy, names) stays word for word.
+8. HIS WORDS BECOME RULES. An instruction from him becomes one short dated rule in the file that owns it: a skill when every job that loads it needs the rule, else a lesson file. His exact words go to the archive only. His content (VO, copy, names) stays word for word.
 9. THE ROUTER RUNS ON EVERY ASK: its first tool call is a Skill call on `llllloc:router`. A code job always loads `llllloc:ponytail` and `llllloc:using-agent-skills` too (19 Oct 2026). Every job reply ends with the **Loaded:** and **Time:** lines of router STEP 4.
 10. RESEARCH ON EVERY ANSWER. An outside fact, a tool, a limit or a method gets a web search first: the project's own `_CLAUDE/2_Research/`, then `5_Research cache`, then the internet. Source links go in the reply. No cap on searches.
 11. THE BAR. Every task ships as what the best in the world at that job would sign. Before work, ask yourself: the goal behind the ask, what the top expert would do from the rawest material, which other field would help, what outside check proves it. Their methods, not their voice. Better, never bigger. Finished to the last detail.

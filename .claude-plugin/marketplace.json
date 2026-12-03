@@ -11,6 +11,7 @@
       "description": "llllloc workflow skills: a router, about 90 skills, the core rule and its hooks",
       "strict": false,
       "skills": [
+        "./llllloc/2_Skills/Outside skills/accessibility-engineering",
         "./llllloc/2_Skills/Outside skills/api-and-interface-design",
         "./llllloc/2_Skills/Outside skills/browser-testing-with-devtools",
         "./llllloc/2_Skills/Outside skills/ci-cd-and-automation",
@@ -60,14 +61,18 @@
         "./llllloc/2_Skills/Outside skills/shipping-and-launch",
         "./llllloc/2_Skills/Outside skills/source-driven-development",
         "./llllloc/2_Skills/Outside skills/spec-driven-development",
+        "./llllloc/2_Skills/Outside skills/stageshow",
         "./llllloc/2_Skills/Job skills/task-app-builder",
         "./llllloc/2_Skills/Job skills/task-art-direction",
         "./llllloc/2_Skills/Job skills/task-be-ambitious",
+        "./llllloc/2_Skills/Job skills/task-bg-remove",
         "./llllloc/2_Skills/Job skills/task-clean-my-mac",
         "./llllloc/2_Skills/Job skills/task-colorist",
+        "./llllloc/2_Skills/Job skills/task-create-new-project-folder",
         "./llllloc/2_Skills/Job skills/task-design",
         "./llllloc/2_Skills/Job skills/task-design-system",
         "./llllloc/2_Skills/Job skills/task-files-organize",
+        "./llllloc/2_Skills/Job skills/task-fix-wifi",
         "./llllloc/2_Skills/Job skills/task-judge",
         "./llllloc/2_Skills/Workflow skills/task-learn",
         "./llllloc/2_Skills/Job skills/task-learn-video",
@@ -78,10 +83,13 @@
         "./llllloc/2_Skills/Job skills/task-render-preview",
         "./llllloc/2_Skills/Job skills/task-research",
         "./llllloc/2_Skills/Job skills/task-retopology",
+        "./llllloc/2_Skills/Job skills/task-script-en",
+        "./llllloc/2_Skills/Job skills/task-script-vn",
         "./llllloc/2_Skills/Rule skills/task-sending-files",
         "./llllloc/2_Skills/Job skills/task-sharpen-prompt",
         "./llllloc/2_Skills/Workflow skills/task-skill-creator",
         "./llllloc/2_Skills/Job skills/task-sound-design",
+        "./llllloc/2_Skills/Job skills/task-upscale",
         "./llllloc/2_Skills/Job skills/task-vo-to-srt-subtitle",
         "./llllloc/2_Skills/Job skills/task-web-publish",
         "./llllloc/2_Skills/Workflow skills/task-workflow-best-practices",
@@ -97,11 +105,13 @@
         "./llllloc/2_Skills/Program skills/tool-figma",
         "./llllloc/2_Skills/Program skills/tool-filmcraft",
         "./llllloc/2_Skills/Program skills/tool-illustrator",
+        "./llllloc/2_Skills/Program skills/tool-llllloc-note",
         "./llllloc/2_Skills/Program skills/tool-magnific",
         "./llllloc/2_Skills/Program skills/tool-motion-app",
         "./llllloc/2_Skills/Program skills/tool-plasticity",
         "./llllloc/2_Skills/Program skills/tool-premiere-pro",
         "./llllloc/2_Skills/Program skills/tool-rclone",
+        "./llllloc/2_Skills/Program skills/tool-runninghub",
         "./llllloc/2_Skills/Program skills/tool-soundly",
         "./llllloc/2_Skills/Outside skills/using-agent-skills"
       ],
@@ -111,7 +121,8 @@
             "hooks": [
               {
                 "type": "command",
-                "command": "echo \"llllloc core rule 9 (hook, 29 Oct 2026): your first tool call for this message is a Skill call on llllloc:router. Then follow router STEP 4 for the Loaded and Time lines. His message arrived at $(date '+%H:%M:%S %Z, %d %b %Y'): use this as his message's sent time for the Time line.\""
+                "command": "python3 -I -B \"${CLAUDE_PLUGIN_ROOT}/llllloc/0_Core rule/hooks/llllloc_hooks.py\" router-echo",
+                "timeout": 10
               }
             ]
           }

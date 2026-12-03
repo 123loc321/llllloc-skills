@@ -19,3 +19,17 @@ Done looks like: line 2 applied through its channel, line 5 untouched, both rows
 ### Should not trigger
 Prompt: `I want to learn Blender shortcuts`
 Should trigger: no
+
+### Review page (18 Nov 2026)
+Prompt: `build my review page`
+Should trigger: yes, with llllloc:tool-llllloc-note
+Done looks like: queue.py page ran, reply gives the open count, the page read back
+
+### Apply (18 Nov 2026)
+Prompt: `apply my review` (one line ticked, one line with "no")
+Should trigger: yes
+Done looks like: the ticked line applied through its channel and marked "applied <hash>" on the page, the "no" line rejected, both in Learn log.tsv
+
+### Should not trigger
+Prompt: `review my Figma page`
+Should trigger: no

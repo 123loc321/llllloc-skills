@@ -50,3 +50,5 @@ Source of the tree: DEFTREE in his SORT panel (`CODE/PR Plugin/SORT/SORT-V<newes
 - Keep his own sub-bins (example: `MAPS`). Skip app-only bins: SORT's Premiere-only `*SORT CLEANUP`, `ADJUST SOURCES`, `Premiere Composer Files`. DaVinci: Smart Bins, Power Bins and the MCP's own `Archive` bin stay where the app puts them.
 - Labels: AE current comps red, folders green. Premiere keeps SORT's labels, and items Claude places are pink (`llllloc:tool-premiere-pro`). Cavalry's API sets no label. DaVinci clip colors: leave them.
 - SORT CHECK, the last step of every turn that added, renamed or moved an item, in any app: build any missing bin, file every loose item, then list the top level. Anything at the top besides the seven bins (plus the app-only bins above), or a deliverable loose in `**_EXPORT`, is a fail: file it and list again. The reply says `Bins sorted`.
+
+SORT, his Premiere panel, mirrors folders 1 to 4 into Premiere bins on the next sync. It never mirrors `*_PROJECT FILES`, which is why Claude's folder lives there. Folders an app makes for itself (`Adobe Premiere Pro Auto-Save`) are not part of the template. Never create them.

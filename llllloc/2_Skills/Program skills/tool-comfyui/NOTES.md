@@ -10,3 +10,9 @@
 - 4 Nov 2026 (V6, round 102): TOP RULE 3 paid run now auto runs, no asking. His words: "always auto run without asking me again".
 2026-11-04 | round 103 | Seedance shots with a person now build from 4_Lessons/Prompts/Seedance/natural-acting-video.md (his words: all Seedance video at this quality or better).
 2026-11-04 | round 103 REVERTED | his words: save it as a lesson file only, the formula may change. Lesson 4_Lessons/Prompts/Seedance/natural-acting-video.md stays; the skill is back to before.
+- 2026-11-15: SETUP FACTS corrected: Comfy Cloud does have some custom node packs; UI file from a recipe with workflow apply; comfy-cli hang and sign-out after sleep (found in the upscaler test, 14 Nov 2026).
+- 261125: research cache path now platforms/comfyui/_TOPICS.md (cache split at end).
+- 25 Nov 2026: PANEL step 1: cloud panel reads widgets_values_named; set it from the API file. push_to_panel.py refuses a UI file whose hidden values differ from its _api.json. Wire-bug line: look at his panel first (cloud showed all wires). V7.
+- 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.
+- 2026-11-29: review applied (his green boxes): see Old/261129_before_review-apply.
+- 2026-12-01: 401 from the panel script: cloud status renews the sign-in.

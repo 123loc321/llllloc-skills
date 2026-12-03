@@ -1,3 +1,4 @@
 - 2026-10-10 v1: new skill. SFX pass plus VO and music mix in Premiere with Soundly. Files: SKILL.md, method.md (research-backed craft), premiere-mechanics.md (tested MCP facts).
 - 16 Oct 2026, his pick "Words and lead-ins": 6 capital lead-ins and 1 lines with shouting words turned into plain case. Headers kept. Only letter case changed. Previous version in Old/261016_before_caps.
 - 2026-10-16 round 5: Reply points to core rule 9 (fix 6)
+- 2026-11-11: new section TYPING ON TEXT from his own typing fixes on a client a client and his corrections at 02:21 (one typing cut, -6 or -8 under the voice, 2 frames early, one clip per word or line, one layer, numbers get typing). Previous version in Old/261111_before_typing_rule.

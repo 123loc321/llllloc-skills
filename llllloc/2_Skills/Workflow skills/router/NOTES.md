@@ -30,3 +30,19 @@ Deep research row: REACH through Ego Lite plus one Perplexity Deep Research. 6,7
 - 3 Nov 2026 round 100: Capture One row, c1 plugin skills. 7,824 to 8085 chars. Old copy: Old/261103_before_capture-one-row/.
 - 3 Nov 2026 round 100: Capture One row now loads llllloc:tool-capture-one. 8059 chars.
 - 5 Nov 2026: STEP 2 row for llllloc:task-clean-my-mac (Mac cleanup), his ask.
+- 2026-11-09 11:12 | llllloc note row: the word inbox routes to tool-llllloc-note.
+- 2026-11-14: row added for llllloc:task-upscale (his words: whenever I ask to upscale any pic, do this).
+- 2026-11-18: suggestions queue (his go 13:24): row for build my review page / apply my review.
+- 2026-11-23: STEP 4 adds the **Advisor:** line (model plus each advisor call by the step it came before, or not called), between Loaded and Time; his words. Cut: the duplicate 'Never guess' tag. Old copy in Old/261123_before_advisor-line.
+- 2026-11-23: Advisor line reads the model from the session log advisorModel; not called is a finished answer, never a reason to call.
+- 2026-11-23 15:16: Advisor line names the part of the answer each call checked and what it changed, not the step (his words: show what the advisor is used on). Old copy in Old/261123_before_advisor-what.
+- 2026-11-23 15:20: Advisor line example in everyday words (his words: so difficult for me to understand). Old copy in Old/261123_before_advisor-plain.
+- 2026-11-23 15:28: Advisor line: model on the first line, each call on its own list line; not called stays one line (his words). Old copy in Old/261123_before_advisor-rows.
+- 2026-11-23: design and motion rows add llllloc:stageshow; stageshow joins the do-not-count list and the pick-with-no-call list.
+- 24 Nov 2026: new row "Words: a hook, a video script, VO text..." loads llllloc:task-script + llllloc:task-research. Old copy in Old/261124_before_task-script/.
+- 24 Nov 2026: the Words row now splits by language: llllloc:task-script-en and llllloc:task-script-vn (his words: one for EN, one for VN). task-script moved to Job skills/_DELETE/2026-11-24_task-script/. Old copy in Old/261124_before_script-split/.
+- 2026-11-29: row for llllloc:task-bg-remove.
+- 2026-12-01: row for llllloc:task-create-new-project-folder.
+- 2026-12-01: row for a new Figma file or folder.
+- 2026-12-01: row for the first place of a project in any app.
+- 2 Dec 2026: router row for llllloc:task-fix-wifi (slow internet, Wi-Fi).

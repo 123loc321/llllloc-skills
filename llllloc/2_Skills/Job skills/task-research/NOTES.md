@@ -16,3 +16,10 @@ REACH rewritten: Ego Lite on his Mac replaces the Opera connector, OpenCLI and A
 - 5 Nov 2026: ego-reach.md Perplexity step 1, Deep Research now sits in the / menu (Mac cleanup thread).
 2026-11-06 | ego-reach.md section 5: the + menu route, real mouse click, under 2 minutes means not Deep Research, Session options Export as Markdown, heredoc polling.
 - 261107: brain tidy: moved paths updated (0_MCP, 4_Versions/Core rule, research cache folders).
+- 14 Nov 2026: Perplexity step: one background watcher downloads the Markdown report the moment it is done, then Read the file; no manual poll rounds, no page-text study (his words).
+- 14 Nov 2026 research speed (his ok, line by line): HELPERS rules 6 to 9 (budget 8 min and 15 calls per helper, writer starts at Perplexity plus 2 notes, a first answer at 2 notes, no foreground waits), notes at most 6,000 characters, REACH rule 5 caps per site, Perplexity 10 to 12 minutes; site table moved to ego-reach.md section 0; ego-reach Perplexity steps 1, 2, 5 and Reddit, YouTube routes updated. Old in Old/261114_before_research-speed. Plan: llllloc_workflow/3_Plans/2026-11-14_Research speed/.
+- 14 Nov 2026: HELPERS rule 1: every helper and the report writer start with model opus, effort medium (Opus 5.5), his words "not sonet 5.5, use opus 5.5 medium instead". Old in Old/261114_before_opus-helpers.
+- 15 Nov 2026: Instagram row points project downloads to the task-files-organize download rule.
+- 2026-11-18 (his tick on Q2, apply my review): HELPERS rule 5: the community helper's brief names ego-browser and ego-reach.md, resend once when no thread was read; paid by cutting the art-notes line (kept in HANDOFF) and the speed line (core rule 17).
+- 2026-11-23: Agent-Reach base tree 4a13d90 to f3f8bb1 seen, nothing to fold: its skill now checks for a mounted Agent Reach MCP before its local route; this skill uses neither (Ego Lite REACH since 27 Oct 2026).
+- 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.

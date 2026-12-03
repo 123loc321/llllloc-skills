@@ -18,7 +18,11 @@ The sections in this file (0b, 1, 1b, 11) apply on every Figma turn. Every other
 | A Slides file: park a slide, the grid, rows, picture rows | `references/slides-file.md` (Slides park, sections 5, 9) |
 | A file refuses access, or the first job on a Figma file (the link file) | `references/access-and-link-file.md` (sections 0, 12) |
 | He types `export`, or a frame goes to his Premiere timeline | `references/export-and-premiere.md` (sections 13, 15, 15b) |
+| A new Figma file or Figma project folder (1 Dec 2026) | `llllloc:task-create-new-project-folder`, `app-homes.md` FIGMA |
 | "Save it to the library" | `references/shared-library.md` (section 14) |
+| Many frames to PNG for After Effects or another app (2 Dec 2026) | `llllloc/4_Lessons/Programs/Figma/how-to-export-many-frames-full-size.md`: never bulk `download_assets` (4096 px cap) |
+
+Icons: Phosphor first, by the ICONS rule in `llllloc:task-design` `references/craft-library.md` (14 Nov 2026).
 
 Lessons: list `llllloc/4_Lessons/Programs/Figma/` and read only the file whose name matches the job. No match: read nothing (16 Oct 2026, his words: read only the lesson that is needed).
 

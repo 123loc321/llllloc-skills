@@ -78,9 +78,9 @@ def vtt_cues(path):
     """WebVTT -> [(start, end, text)], dropping the rolling repeats YouTube auto-captions carry and the word tags."""
     cues, last = [], []
     for block in re.split(r"\n\s*\n", open(path, encoding="utf-8").read()):
-        m = re.search(r"(\d+):(\d+):(\d+)[.,](\d+)\s+-->\s+(\d+):(\d+):(\d+)[.,](\d+)", block)
+        m = re.search(r"(?:(\d+):)?(\d+):(\d+)[.,](\d+)\s+-->\s+(?:(\d+):)?(\d+):(\d+)[.,](\d+)", block)  # hours optional: whisper writes mm:ss under an hour
         if not m: continue
-        g = [int(x) for x in m.groups()]
+        g = [int(x or 0) for x in m.groups()]
         start, end = g[0]*3600+g[1]*60+g[2]+g[3]/1000, g[4]*3600+g[5]*60+g[6]+g[7]/1000
         for line in block.splitlines():
             if "-->" in line: continue
@@ -114,13 +114,14 @@ def fetch_captions(src, info, out, lang, cookies):
     cues = vtt_cues(files[0]); write_transcript(out, info, cues, kind)
     return cues, kind
 
-def whisper_fallback(video, out, info):
+def whisper_fallback(video, out, info, lang="en"):
     """openai-whisper CLI on the Mac (large-v3-turbo is on disk, about 3x real time). Word times can stretch over silence: ~."""
     if not shutil.which("whisper"): return [], "none (no captions; whisper not on PATH)"
     cdir = os.path.join(out, "captions"); audio = os.path.join(out, "audio.m4a")
     if not os.path.exists(audio): run(["ffmpeg", "-y", "-v", "error", "-i", video, "-vn", "-ac", "1", "-ar", "16000", audio])
+    if not os.path.exists(audio): return [], "none (the video has no sound track)"
     t0 = time.time()
-    p = run(["whisper", audio, "--model", "large-v3-turbo", "--output_format", "vtt", "--output_dir", cdir, "--language", "en", "--fp16", "False"])
+    p = run(["whisper", audio, "--model", "large-v3-turbo", "--output_format", "vtt", "--output_dir", cdir, "--language", lang.split("-")[0], "--fp16", "False"])
     vtt = os.path.join(cdir, "audio.vtt")
     if not os.path.exists(vtt): return [], "none (whisper failed: " + (p.stderr.strip().splitlines() or ["?"])[-1] + ")"
     os.replace(vtt, os.path.join(cdir, "whisper.vtt")); log(f"whisper: {time.time()-t0:.0f} s")
@@ -320,7 +321,7 @@ def cmd_study(a):
     log(f"title: {info.get('title')} | {mmss(duration)} | chapters: {len(info.get('chapters') or [])} | manual subs: {list((info.get('subtitles') or {}).keys())[:6]}")
     video = fetch_video(a.src, a.out, a.height, a.cookies)
     cues, ckind = ([], "none") if a.whisper else fetch_captions(a.src, info, a.out, a.lang, a.cookies)
-    if not cues: cues, ckind = whisper_fallback(video, a.out, info)
+    if not cues: cues, ckind = whisper_fallback(video, a.out, info, a.lang)
     if not cues: failed.append(f"no speech text: {ckind}")
     kept = pick_frames(video, a.out, cues, a.floor, a.max_frames)
     engine = ocr_frames(a.out, kept, a.words)

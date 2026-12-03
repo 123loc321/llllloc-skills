@@ -1,0 +1,40 @@
+# Notes
+- 2026-11-08 | NEW: made on his word ("let's create a new skills for this ... call llllloc-note"); named tool-llllloc-note to match the tool-<program> house pattern. Evidence: the 8 Nov 2026 session (connector, add-on, rename build, screen and password rules).
+- 2026-11-08 22:37 | REFINE on his words: screen rule softened ("can take over my screen if have to, but usually not"); removed the notebook write-list rule, the passwords rule and the ask-before-add-ons rule ("remove"); connector config set to every notebook; test 5 dropped. 7,381 -> 6,912 characters.
+- 2026-11-08 22:51 | HIS RULES: workspaces live in Desktop/MY STUFF/Note, one folder each named as the workspace; paths moved from ~/SiYuan.
+- 2026-11-08 23:02 | workspace folder renamed SiYuan -> creative on his word; paths updated.
+- 2026-11-08 23:13 | TRAPS: the metadata error's real cause is a missing parent page (tested); connector v1.2.0 makes parents first.
+- 2026-11-08 23:22 | HIS RULES: pictures as web links when a web address exists, a saved copy only for screenshots and files.
+- 2026-11-08 23:48 | THE LIBRARY: six types, save_note/set_card/find/catalog, 0.45 match line, library_check test, bge-m3 setup (his words: yes build it; people, days, projects; lean).
+- 2026-11-08 23:51 | THE LIBRARY rule 2: duplicate stop and summary as first line (report fixes 1 and 2).
+- 2026-11-08 23:55 | THE LIBRARY rule 1: no fixed types; his own list in config.json, added on his word.
+- 2026-11-09 01:18 | TOP RULE 1: on his word, pages go into /_DELETE (snapshot first); find/catalog skip it.
+- 2026-11-09 01:22 | brain check: fixed /Users/ path written as ~/ (no rule change).
+- 2026-11-09 10:38 | HIS RULES: every video note ends with ## Transcript (full Whisper text, word for word); video plays from its web address.
+- 2026-11-09 10:55 | HIS RULES: the transcript goes in a sub page named transcript under the note, linked from ## Transcript at the end.
+- 2026-11-09 11:00 | HIS RULES: back on a video note, read its transcript sub page; never run Whisper again.
+- 2026-11-09 11:12 | THE INBOX: quick box saves with inbox_add; the word inbox in a Code session makes each line a full note and ticks it.
+- 2026-11-09 11:24 | THE LIBRARY 2: save_note writes the summary line itself; markdown never repeats it.
+- 2026-11-09 11:25 | THE INBOX 1: quick chat picked Gmail twice; the profile preferences line is the fix.
+- 2026-11-09 11:26 | THE INBOX 1: the words are llllloc inbox: (tested); plain inbox: goes to Gmail.
+- 2026-11-09 12:09 | THE INBOX 3: CleanShot captures within 10 min before an inbox line go into its note (history folder too).
+- 2026-11-09 12:55 | THE INBOX: own notebook on top, one page per day; inbox_add v1.5.0 writes there.
+- 2026-11-09 12:58 | TOP RULE 1: _DELETE last, its pages grouped in day pages /_DELETE/YYYY-MM-DD.
+- 2026-11-09 13:01 | TOP RULE 1: _DELETE is its own notebook, last, day pages; replaces the _DELETE page rule of 12:58.
+- 2026-11-09 13:11 | THE WORKSPACE MAP: numbered craft notebooks, five sections each, one note per idea, tool tags, filing by the map.
+- 2026-11-09 13:23 | THE WORKSPACE MAP: card galleries on every section and folder page, add_card on new notes, section pages by notebook + path.
+- 2026-11-09 13:26 | THE WORKSPACE MAP: video notes get a 4 s GIF loop as their card picture.
+- 2026-11-09 13:29 | THE WORKSPACE MAP: *_Inbox (renamed), *_To do added second.
+- 2026-11-09 13:30 | THE WORKSPACE MAP: *_To do/All to-dos shows every to-do live (SQL embeds); to-dos stay in their notes.
+- 2026-11-09 13:35 | Split: RECIPES + TRAPS to recipes.md, AFTER A SIYUAN UPDATE to siyuan-update.md; SKILL.md keeps one pointer line each (15,883 to 13,624 chars).
+- 2026-11-09 13:38 | To-do list: only task items under a 'To do' heading; embeds show the note path (breadcrumb).
+- 2026-11-09 13:42 | workspace-template.md: the creative shape saved for new workspaces (life next); SKILL.md points to it.
+- 2026-11-18: suggestions queue (his go 13:24): *_Workflow review notebook added to the notebook order.
+- 2026-11-18 13:55 (his words: change the name to work flow update): notebook renamed *_Workflow review -> *_Workflow update.
+- 2026-11-18 13:56 (his words: make new folder for it: 0_CLaude, workflow update is a part of that big folder): page moved to 0_Claude/Workflow update/Review.
+- 2026-11-18 (his tick on Q1, apply my review): recipes.md TRAPS: updateBlock drops custom attributes and fold unless the markdown carries the IAL.
+- 2026-11-18 14:10 (his words: done list divided by day, shown on the Done page so I can click it): map line: Done shows one card per day page.
+- 2026-11-18 14:16 (his words: update the workflow so you can always remember to do this): every page that holds sub pages shows them as cards, 0_Claude too, with a read-back check.
+- 2026-11-24: rename tool path V1 -> V2-INSTALLER (signs the SiYuan 3.8.11 Quick Look add-on with its own entitlements and his team's app group).
+- 2026-11-24: siyuan-update.md: park a stray /Applications/SiYuan.app first, build a test copy with quit/swap/start cut, check version and pluginkit after install.
+- 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.

@@ -7,3 +7,7 @@
 - 30 Oct 2026 round 84: no-nest rule in MUST HOLD and SAFETY; unnest_sequence banned (drops keyframes).
 - 261107: brain tidy: moved paths updated (0_MCP, 4_Versions/Core rule, research cache folders).
 - 261107: connectors folder is llllloc/1_Connectors/<group>/<Connector>/ (his words: all connectors in one folder).
+- 15 Nov 2026: derush rule added (derush.md + task row): his the studio derush method, frame size follows the clips, all music in one Music sequence, every derush sequence in 0_SEQUENCE/DERUSH.
+- 261124: SAFETY gets RENDER PRESET, his normal.epr for every Premiere video render.
+- 261124: file-card line folded into RENDER PRESET (size limit); full rule lives in task-sending-files.
+- 2026-11-29: review applied (his green boxes): see Old/261129_before_review-apply.

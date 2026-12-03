@@ -28,6 +28,7 @@ CHECK after placing: `get_color_label` is 11 on every new item, each clip's out 
 |---|---|
 | Any Premiere turn | 0. START |
 | "Find the working file of this frame" | 1. FIND A SOURCE |
+| Derush footage or music into sequences | `derush.md` beside this file |
 | Put graphics, PNGs or renders on the timeline | 2. PLACE ON THE TIMELINE |
 | New footage from outside the project | 2b. CUT FOOTAGE, step 1 |
 | Cut footage under a part | 2b. CUT FOOTAGE |
@@ -42,7 +43,7 @@ CHECK after placing: `get_color_label` is 11 on every new item, each clip's out 
 JOB: know which edit is open before anything else.
 Steps:
 1. `get_active_sequence`. Note the sequence name, frame size, every track and every clip with its start and end.
-2. Times are in seconds. His sequences run at 25 fps, so a frame is 0.04 s. Snap every time to a whole frame.
+2. Times are in seconds. Read the sequence frame rate first (`get_sequence_settings`). Snap every time to a whole frame.
 3. He may edit the same timeline while Claude works. Read the track again right before each write.
 4. A feedback round: client times belong to the version they reviewed. Map each time to the working sequence before any edit. Compare the two sequences clip by clip: a pause added in between moves every later time (7 Oct 2026).
 Check: the sequence name in the reply matches the one he sees.
@@ -65,7 +66,7 @@ Steps:
 1. Archive the version first (section 4b).
 2. Pick a video track that is EMPTY for the whole range. Overlay text goes on the track above the picture, so he can drop footage under it.
 3. Import into a new bin named `<PART>_From Figma` (or `_From MOTION`). Files come from the project's `2_GRAPHIC ASSET/*From Figma/<GROUP>/` or `MOTION to PR/`.
-3b. Pink label: Must hold. Why: he sees what Claude added. Note boxes stay Yellow (section 5).
+3b. Pink label: Must hold. Why: he sees what Claude added.
 4. Place with `overwrite_clip`, by the node id from `find_items_by_media_path` (his SORT panel imports a second copy with the same name, and a name then fails, 8 Oct 2026). Never `add_to_timeline`: it is an insert edit and pushes every later clip down.
 5. A still lands 0.6 s long. Set each end with `set_clip_duration`. A video: set the item in/out first.
 6. A replacement goes directly above the old clip (8 Oct 2026). Put it on the track directly above the old clip, same start and end. Clips on that track or higher inside the slot: lift only those up one track each, top clip first, onto tracks empty for the slot. Place the replacement in the freed spot, then DISABLE the old clip. Never delete it. List each lifted and each disabled clip in the reply. Why: his track layout stays, and the overlays stay on top. Check: the track count is the same as before, and every overlay in the slot is still above the replacement.
@@ -130,7 +131,7 @@ Rule: caption tracks cannot be read through the MCP. Never treat an empty captio
 - Never move or trim a clip he did not name or a client note did not name.
 - Never type into the Premiere window with computer control. Keys land on the timeline as shortcuts. The Search panel is not usable from Claude yet.
 - Never save, export or render the sequence unless he says so. Premiere's auto-save stays his.
-- A video never comes to the chat. A render stays on disk and reaches him as a file card plus its path (29 Oct 2026, his ok).
+- RENDER PRESET (24 Nov 2026, his words): every Premiere video render uses his `~/Documents/Adobe/Adobe Media Encoder/27.0/Presets/normal.epr` unless he names another. Delivery: `llllloc:task-sending-files`.
 
 ## 4b. BINS AND VERSIONS (25 Oct 2026, his words: adapt the AE `**_EXPORT` rule to Premiere)
 Premiere, AE, Cavalry and DaVinci keep one bin tree: `llllloc:task-files-organize` `references/bin-tree.md`. Read it before a turn that adds, moves or versions an item. Premiere only:

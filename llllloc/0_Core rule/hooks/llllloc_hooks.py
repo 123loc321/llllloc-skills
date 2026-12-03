@@ -14,6 +14,9 @@ every folder on every Mac. A hook lives in the plugin or in a settings file, nev
   after-compact  SessionStart (compact) core rule 13 and the router, right after a session compacts.
   stop-check     Stop         a reply that loaded the router ends with the Loaded and Time lines (rule 9),
                               and a prompt turn shows its research, files new findings and has a Research line.
+                              Silent while a background helper is still out: that reply is a status note (10 Nov 2026).
+  router-echo    UserPromptSubmit  core rule 9 reminder with the arrival time of his message. Silent when the
+                              "message" is a helper report or a system notice, not his words (10 Nov 2026).
   research-guard PreToolUse   a prompt goes on a board only after a search or a research cache read this turn
                               (llllloc:task-prompt section 0, 31 Oct 2026, his ok).
 
@@ -66,10 +69,12 @@ def strip_heredocs(command):
 
 def segments(command):
     """The command split into simple commands, as word lists. Quoted text stays one word."""
-    words = shlex.split(strip_heredocs(command), posix=True)
+    # Q115 (2 Dec 2026): split on ; & | ( ) and new lines even with no space around them ("ls;rm", "ls; rm").
+    lex = shlex.shlex(strip_heredocs(command), posix=True, punctuation_chars=";&|()\n")
+    lex.whitespace, lex.whitespace_split, lex.commenters = " \t\r", True, ""
     segs, seg = [], []
-    for w in words:
-        if w in ("&&", "||", ";", "|"):
+    for w in lex:
+        if w and all(ch in ";&|()\n" for ch in w):
             segs.append(seg); seg = []
         else:
             seg.append(w)
@@ -88,7 +93,7 @@ def delete_targets(command):
         names = [os.path.basename(w) for w in seg]
         i = next((k for k, n in enumerate(names) if n in DELETE_WORDS and (k == 0 or names[k - 1] in ("sudo", "git", "command", "xargs"))), None)
         if i is not None:
-            targets += [w for w in seg[i + 1:] if not w.startswith("-")]
+            targets += [w for w in seg[i + 1:] if not w.startswith("-") and ">" not in w and "<" not in w]
     return targets
 
 
@@ -210,6 +215,33 @@ def turn_entries(transcript):
     return lines[start:]
 
 
+def helpers_out(entries):
+    """True while a background helper started this turn has not reported back yet."""
+    started = back = 0
+    for o in entries:
+        if o.get("type") != "user":
+            continue
+        if (o.get("origin") or {}).get("kind") == "peer":
+            back += 1
+        content = (o.get("message") or {}).get("content")
+        for b in content if isinstance(content, list) else []:
+            if isinstance(b, dict) and b.get("type") == "tool_result" and "Async agent launched" in json.dumps(b.get("content", "")):
+                started += 1
+    return started > back
+
+
+NOT_HIS_WORDS = ("<agent-message from=", "[Subagent hand-back]", "<task-notification>", "[SYSTEM NOTIFICATION", "<side-sessions-event")
+
+
+def router_echo(data):
+    if any(mark in (data.get("prompt") or "")[:1500] for mark in NOT_HIS_WORDS):
+        return
+    import time
+    print("llllloc core rule 9 (hook, 29 Oct 2026): your first tool call for this message is a Skill call on llllloc:router. "
+          "Then follow router STEP 4 for the Loaded and Time lines. His message arrived at "
+          + time.strftime("%H:%M:%S %Z, %d %b %Y") + ": use this as his message's sent time for the Time line.")
+
+
 def assistant_blocks(entries):
     for o in entries:
         if o.get("type") == "assistant":
@@ -266,22 +298,65 @@ def prompt_problems(entries, last_text):
     return problems
 
 
+def turn_texts(path):
+    entries = turn_entries(path)
+    routed, advised, last_text = False, False, ""
+    called = set()
+    for b in assistant_blocks(entries):
+        if b.get("type") == "tool_use" and b.get("name") == "Skill":
+            called.add(str((b.get("input") or {}).get("skill", "")))
+        if b.get("type") == "tool_use" and b.get("name") == "Skill" and "llllloc" in str((b.get("input") or {}).get("skill", "")):
+            routed = True
+        if b.get("type") in ("server_tool_use", "tool_use") and b.get("name") == "advisor":
+            advised = True
+        if b.get("type") == "text" and b.get("text", "").strip():
+            last_text = b["text"]
+    turn_texts.called = called
+    return entries, routed, advised, last_text
+
+
+def uncalled(text):
+    """llllloc skills the Loaded line names that this turn never called (queue Q14 Q24, 28 Nov 2026)."""
+    m = re.search(r"\*\*Loaded:\*\*([^\n]*)", text)
+    named = set(re.findall(r"`(llllloc:[a-z0-9-]+)`", m.group(1))) if m else set()
+    return sorted(named - getattr(turn_texts, "called", set()))
+
+
+def closing_ok(text, advised):
+    return "**Loaded:**" in text and "**Time:**" in text and (not advised or "**Advisor:**" in text)
+
+
 def stop_check(data):
+    # 28 Nov 2026 (queue Q46 Q50 Q60 Q62 Q70 Q113): the transcript is often read before the final reply is written,
+    # so an earlier progress note looked like the last text. Prefer the reply the hook input carries, then re-read once.
     if data.get("stop_hook_active"):
         return
     path = data.get("transcript_path", "")
     if not path or not os.path.isfile(path):
         return
-    entries = turn_entries(path)
-    routed, last_text = False, ""
-    for b in assistant_blocks(entries):
-        if b.get("type") == "tool_use" and b.get("name") == "Skill" and "llllloc" in str((b.get("input") or {}).get("skill", "")):
-            routed = True
-        if b.get("type") == "text" and b.get("text", "").strip():
-            last_text = b["text"]
+    entries, routed, advised, last_text = turn_texts(path)
+    if helpers_out(entries):
+        return
+    given = (data.get("last_assistant_message") or "").strip()
+    if given:
+        last_text = given
+    elif routed and last_text and not closing_ok(last_text, advised):
+        import time
+        time.sleep(1.5)
+        entries, routed, advised, last_text = turn_texts(path)
     problems = prompt_problems(entries, last_text)
-    if routed and last_text and not ("**Loaded:**" in last_text and "**Time:**" in last_text):
-        problems.append("Core rule 9: this job reply loaded the llllloc router but does not end with the **Loaded:** and **Time:** lines of router STEP 4. Add them now.")
+    if routed and last_text and not closing_ok(last_text, advised):
+        problems.append("Core rule 9: this job reply loaded the llllloc router but does not end with the **Loaded:**, **Advisor:** and **Time:** lines of router STEP 4. Add them now."
+                        if advised else
+                        "Core rule 9: this job reply loaded the llllloc router but does not end with the **Loaded:** and **Time:** lines of router STEP 4. Add them now.")
+        try:
+            with open(os.path.expanduser("~/.claude/llllloc_stopcheck_debug.log"), "a") as f:
+                f.write(json.dumps({"t": __import__("time").strftime("%Y-%m-%d %H:%M:%S"), "given": bool(given), "keys": sorted(data.keys()), "tail": last_text[-200:]}) + "\n")
+        except OSError:
+            pass
+    if routed and last_text and closing_ok(last_text, advised) and uncalled(last_text):
+        problems.append("Router STEP 4: the Loaded line names " + ", ".join(uncalled(last_text)) +
+                        " but this message never called it. List only this message's Skill calls, or call it now and check the work against it.")
     if problems:
         out({"decision": "block", "reason": " ".join(problems)})
 
@@ -307,7 +382,16 @@ def git_pull(data):
     def git(*a):
         return subprocess.run(["git", "-C", brain, *a], capture_output=True, text=True, timeout=15)
     before = git("rev-parse", "HEAD").stdout.strip()
-    r = git("pull", "--ff-only", "-q", "origin", "main")
+    # Fetch, then fast-forward to origin/main, never FETCH_HEAD: side sessions start together and two pulls wrote
+    # FETCH_HEAD twice ("Cannot fast-forward to multiple branches", 8 Nov 2026). One retry for a lock clash.
+    for attempt in (1, 2):
+        r = git("fetch", "-q", "origin", "main")
+        if r.returncode == 0:
+            r = git("merge", "--ff-only", "-q", "origin/main")
+        if r.returncode == 0 or attempt == 2:
+            break
+        import time
+        time.sleep(2)
     if r.returncode != 0:
         print("GitHub sync: the pull failed, so this session works from the Mac copy. Tell him in one line, and fix it at `end` "
               f"(llllloc:end pushes). Git said: {(r.stderr or r.stdout).strip()[:200]}")
@@ -330,7 +414,7 @@ def core_rule(data):
 
 MODES = {"delete-guard": delete_guard, "skills-guard": skills_guard, "chmod-command": chmod_command,
          "after-compact": after_compact, "stop-check": stop_check, "research-guard": research_guard,
-         "git-pull": git_pull, "core-rule": core_rule}
+         "git-pull": git_pull, "core-rule": core_rule, "router-echo": router_echo}
 
 if __name__ == "__main__":
     try:

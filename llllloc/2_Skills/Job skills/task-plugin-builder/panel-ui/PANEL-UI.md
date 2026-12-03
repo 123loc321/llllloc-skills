@@ -48,7 +48,7 @@ Drop-in files that travel with every build: `assets/llloc-revive.js`, `assets/ll
 
 - Tokens: near-black ink, one vermilion accent `#F0481E`, IBM Plex Mono, 1.5px radius. Never a second accent. The dark ramp is byte-identical in every panel.
 - Bottom bar, no header: `.hd{display:none}`. `NAME.` wordmark (700, 8.5px), version, `made by llllllloc`, then size / tips / theme pushed right, bare.
-- Flat card: `.card` transparent, borderless, `flex:1`. Icon toolbar: `.tbar` of 24x24 `.tb` buttons with `.tbd` dividers.
+- Flat card: `.card` transparent, borderless, `flex:1`. Icon toolbar: `.tbar` of 24x24 `.tb` buttons with `.tbd` dividers. A new icon comes from Phosphor (ICONS rule in `llllloc:task-design` `references/craft-library.md`, 14 Nov 2026), sized by LOCKED-RULES row 17.
 - Complete dark mode, persisted, filled sun/moon toggle. Every button sets an explicit `color`. Theme differences ride in `--edge` / `--edge-2` tokens, never in `html.dark .thing` rules.
 - Styled hover tooltips, every control carries `data-tip`. Never native `title`.
 - Narrow-dock rail at `max-width:200px`. The two hardening modules, loaded first.

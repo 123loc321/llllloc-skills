@@ -55,14 +55,16 @@ Sizes are from 5 Nov 2026. Measure again every run.
 - `4_Builds/Old` of Phosphene, SuperIsland, Rclone UI, COTABBY: restore points.
 - Cookies, Keychains, Mail, Messages, `~/Library/Containers` of apps in use, anything under `/System` or `/private/var/db`.
 - `~/.claude` (Claude Code cleans it by `cleanupPeriodDays`), the brain folder.
+- `~/Desktop/Path_Finder_26_1_10_TNT.iso` (29 MB): never offer, never move (TOP RULE 7, his words 21 Nov 2026).
+- Third-party plugins, presets and scripts left in an old Adobe app folder after its uninstall (`/Applications/Adobe After Effects 2026/Plug-ins`, `Presets`, `Scripts`: Deep Glow, Topaz, Newton, Video Copilot, 1.1 GB): never offer, never move (his words 22 Nov 2026: "keep all the plugins"). The 2027 app does not have them.
 
 ## ADOBE: old versions
 1. Every installed version has a record: `ls "/Library/Application Support/Adobe/Uninstall/"` (`AEFT_25_6_6_32.app`, `AME_24_...`, `AUDT_...`, `KBRG_...`, `AMEBETA_...`).
-2. Start one at a time: `open -n "/Library/Application Support/Adobe/Uninstall/<record>.app"`. A plain `open` while another one runs does nothing.
-3. The question shows in the Creative Cloud app. Grant it with `request_access` on bundle id `com.adobe.acc.AdobeCreativeCloud` (the name "Creative Cloud" fails; find ids with `list_apps`). A first record may show its own "Adobe Installer" window (`com.adobe.HDInstall`).
+2. Start one at a time: `open -n "/Library/Application Support/Adobe/Uninstall/<record>.app"`. A plain `open` while another one runs does nothing. Silent route first: wait until its `.app` is gone from the Uninstall folder, then start the next. `Exit Code: 0` in `/Library/Logs/Adobe/Installers/Install.log` proves it (22 Nov 2026: 7 records, no window, no click).
+3. Only if a window or question appears: it shows in the Creative Cloud app. Grant it with `request_access` on bundle id `com.adobe.acc.AdobeCreativeCloud` (the name "Creative Cloud" fails; find ids with `list_apps`). A first record may show its own "Adobe Installer" window (`com.adobe.HDInstall`). On macOS 27 `request_access` often cannot find it (22 Nov 2026, 4 tries).
 4. Pick **Remove** for the old version's preferences. The 2026 apps keep theirs.
 5. Wait until the row says Waiting or Uninstalling, then start the next. Media Encoder 2024 asked for his Mac password once.
-6. A version with no record (Photoshop 2024 and 2025, Premiere 2024, After Effects Beta on 5 Nov 2026) is an empty shell or leftover `Plug-ins`: trash the folder with `scripts/trash.sh` (Finder asks his password once for root-owned folders).
+6. A version with no record (Photoshop 2024 and 2025, Premiere 2024, After Effects Beta on 5 Nov 2026) is an empty shell: trash it with `scripts/trash.sh` (Finder asks his password once for root-owned folders). A leftover `Plug-ins`, `Presets` or `Scripts` folder with third-party plugins stays (KEEP, 22 Nov 2026).
 7. In the Creative Cloud side list, a hover does not show the three dots while keyboard focus sits on another row. Use Shift + Tab to move focus, then the arrow keys and Return in the menu. DockDoor Pro covers the lower menu items: use keys.
 
 ## MAXON: old Cinema 4D
@@ -70,7 +72,7 @@ The Maxon App 2025.4.2 should offer Products > three dots > Uninstall. With no l
 
 ## GOOGLE DRIVE
 - A folder in `~/Library/CloudStorage` whose name ends with a date, like `GoogleDrive-<mail> (25-10-26 01:03)`, is a copy left after Drive disconnected. `fileproviderctl evaluate <path>` answers "No item". It cannot be made online only.
-- Before trashing it, prove each file exists elsewhere with the same size (`find <job folder> -name <name> -size <bytes>c`). On 5 Nov 2026 all 40 a client clips were on the CREATIVE drive.
+- Before trashing it, prove each file exists elsewhere with the same size (`find <job folder> -name <name> -size <bytes>c`). On 5 Nov 2026 all 40 a client clips were on the CREATIVE drive. Drive not mounted: his own words that he checked the backup are the proof, and the report says Claude did not check it (21 Nov 2026).
 - A live Drive folder: tell him to right-click > Remove Download in Finder. Never clear the DriveFS cache by hand: unsent uploads are lost.
 
 ## TRAPS on his Mac

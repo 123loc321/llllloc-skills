@@ -7,3 +7,5 @@
 2026-10-31 | research check | New section 0 at the top: research first, revision names its question, file findings, Research line. Hook checks it.
 2026-11-04 | round 103 | Seedance shots with a person now build from 4_Lessons/Prompts/Seedance/natural-acting-video.md (his words: all Seedance video at this quality or better).
 2026-11-04 | round 103 REVERTED | his words: save it as a lesson file only, the formula may change. Lesson 4_Lessons/Prompts/Seedance/natural-acting-video.md stays; the skill is back to before.
+2026-11-27 | Section 3: CAMERA BLOCK IN EVERY VIDEO PROMPT, gear line + effect words (his pick of arm D, SF16 video test). 14,604 -> 15,714 chars.
+- 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.

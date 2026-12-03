@@ -54,7 +54,7 @@ The dossier carries the recipe. A film reference also gets a spotting table in `
 
 ## RESEARCH (with `llllloc:task-research`)
 
-The composer, sound designer, mix house or library and their stated process; the technique name (side-chain pump, riser into silence, granular texture, foley layering); the delivery target of the medium (web minus 14 LUFS minus 1 dBTP; EBU minus 23; ATSC minus 24; Netflix minus 27 dialog gated); whether it is durable or a trend; what breaks when copied (every cut gets a sound, risers bury VO). Cache: `llllloc/5_Research cache/jobs/sound.md` and `jobs/ai-audio-prompts.md`.
+The composer, sound designer, mix house or library and their stated process; the technique name (side-chain pump, riser into silence, granular texture, foley layering); the delivery target of the medium (web minus 14 LUFS minus 1 dBTP; EBU minus 23; ATSC minus 24; Netflix minus 27 dialog gated); whether it is durable or a trend; what breaks when copied (every cut gets a sound, risers bury VO). Cache: `llllloc/5_Research cache/jobs/sound/_TOPICS.md` (then one topic file) and `jobs/ai-audio-prompts.md`.
 
 ## WHAT TRANSFERS, WHAT DOES NOT
 

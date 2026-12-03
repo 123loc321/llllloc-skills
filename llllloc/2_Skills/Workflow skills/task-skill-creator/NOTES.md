@@ -7,3 +7,7 @@
 - 30 Oct 2026 (round 80): skills also go out as file cards; tested Code tab facts; core V31 wording.
 - 261106: DELIVER step 6: push the moment the skill is written, never left for end (his words).
 - 261107: brain tidy: moved paths updated (0_MCP, 4_Versions/Core rule, research cache folders).
+- 261110: rules 3, 4 and 13 name Fable 5.2 (literal rules, word caps); NEW step 7 points to DELIVER; TESTSET gets 4 lines from the workflow update.
+- 14 Nov 2026: DELIVER step 4 also counts SKILL.md under 16,500 (Python len) before any commit.
+- 2026-11-29: lean sort (his words: keep skills lean): facts moved to lesson and detail files, pointers and THE LEAN TEST where they apply.
+- 2026-11-29: LEAN TEST for every source of rules, queue.py gate (passes, replaces). Old/261129_before_lean-workflow.

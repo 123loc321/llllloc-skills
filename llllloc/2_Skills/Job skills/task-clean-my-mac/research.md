@@ -62,3 +62,5 @@ Full report: `llllloc/5_Research cache/deep research/reports/Mac deep clean for 
 - r/MacOS, rebuild Spotlight index: https://www.reddit.com/r/MacOS/comments/1vkyi1o/how_i_freed_180gb_on_macos_rebuild_spotlight_index/
 - r/davinciresolve, clean your cache: https://www.reddit.com/r/davinciresolve/comments/1sxncre/psa_to_clean_out_your_cache/
 - r/AfterEffects, project broke after a move: https://www.reddit.com/r/AfterEffects/comments/1o72u44/help_my_after_effects_project_disappeared_after/
+- 2026-11-22 | OneDrive uninstall | quit OneDrive, drag the app to the Trash, then trash ~/Library/CloudStorage/OneDrive-*, ~/Library/Containers/com.microsoft.OneDrive* and Group Containers UBF8T346G9.OneDriveStandaloneSuite (Finder steps for Containers) | support.microsoft.com, r/MacOS
+- 2026-11-22 | Adobe 2026 uninstall | the record .app in /Library/Application Support/Adobe/Uninstall runs silently with open -n on CC 2026; Exit Code 0 in /Library/Logs/Adobe/Installers/Install.log proves it; tested on 7 records | his Mac

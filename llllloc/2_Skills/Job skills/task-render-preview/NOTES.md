@@ -11,3 +11,5 @@
 
 1 Nov 2026, round 95: every page takes the newest Review Studio design, read from the code job each time. New plugin/sync_design.py copies the live tokens.
 - 1 Nov 2026 round 97: lessons of a client (patch render, import from Illustrator, suggest nested sessions, previous round notes).
+
+- 2 Dec 2026: rule 6 now names the round fields, the chip switcher, the hide button and rebake_page.py (Review Studio V2.18).

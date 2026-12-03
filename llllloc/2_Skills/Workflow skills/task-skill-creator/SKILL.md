@@ -11,7 +11,7 @@ Keeps every skill in the best shape for the Claude model he runs today. A skill 
 
 1. Report before you change. In AUDIT, change nothing until he picks fixes by number. Why: a skill change alters every future chat, and that call is his. A direct order to fix one named problem is already the yes.
 2. One delivery path: GitHub (6 Nov 2026, his words: skills come from git, no doubles). Every skill lives in `llllloc/2_Skills/<group>/<name>/` and ships as the `llllloc` plugin from the private repo `123loc321/llllloc`. Delivery is: write the Mac master, then commit and push to `main`. Every Mac loads it from GitHub through the Claude Code marketplace `llllloc-brain` (git source, auto-update on; Customize > Plugins > Update now for at once), and a new session loads it as `llllloc:<name>`. One Mac never registers the same marketplace name twice (a local folder route and the GitHub route clash, tested 6 Nov 2026). A new skill also gets its path in `.claude-plugin/marketplace.json`, or it never loads. Never write into `~/.claude/skills/` and never upload a `.skill` by hand: either makes the same skill show twice. Say a change is pushed, never that it is live, until a new session shows it. Steps: DELIVER below.
-3. Absorb, do not layer. Fold new guidance into the rule it refines. Delete what it replaces. The file holds its length or gets shorter.
+3. Lean first: a new line passes `llllloc:task-learn` THE LEAN TEST, or it goes to a lesson file (29 Nov 2026). Then absorb, do not layer: fold it into the rule it refines and delete what it replaces. The file holds its length or gets shorter.
 4. Test before you delete. A line that looks useless can hold one edge case. Cut a rule for being "too detailed for the new model" only after the test in `testing.md`, or on his word.
 5. A fact about Claude is looked up. Read `llllloc_workflow/2_Research cache/skill-authoring/_TOPICS.md` first, then only the topic files the change needs. A line older than 14 days, or a new Claude model, means MODEL CHECK below runs before any rule is quoted.
 6. Never cut a hard stop. Never cut a rule he set in words this month. Never write a receipt for a check that did not run.
@@ -79,7 +79,7 @@ Copy this checklist into your working notes and tick it:
 - [ ] 4 Description, then body
 - [ ] 5 Validator clean on the draft
 - [ ] 6 Audit checklist passed, house rules too
-- [ ] 7 Delivered: the skill and the router, one `.skill` each
+- [ ] 7 Delivered (DELIVER)
 ```
 
 1. Evidence first. Read how the job went in this chat or in a handoff. List only what Claude got wrong or had to be told. That list is the skill. Why: a skill that restates what Claude already does is paid for on every turn and buys nothing.
@@ -115,7 +115,7 @@ Every mode ends here. Exact steps, because a skill that is not pushed never reac
 1. Work copy. Copy the Mac master `llllloc/2_Skills/<group>/<skill-name>/` to `<scratch>/<skill-name>`. A new skill: make the folder. Edit the copy with the Edit tool or a script. Never retype a file from memory or from tool output.
 2. No line lost. Compare with a script: every line of the old SKILL.md is in the new folder, or on the list of lines you meant to change. A lost line: put it back, then check again.
 3. VALIDATE the folder (THE KIT). A new error or warning: fix it, then validate again.
-4. COUNT the description out of the new file. Over 1,024 characters: cut, then count again.
+4. COUNT, before any commit: the description under 1,024 and SKILL.md under 16,500 characters (Python `len`, not `wc -c`; the validator misses it). Over: cut, count again.
 5. Back up (H8): the old Mac copy goes to `llllloc/2_Skills/<group>/<skill-name>/Old/<YYMMDD>_before_<change>/`, then the new files and a one-line-per-change `NOTES.md` replace it, written straight to the Mac. A new skill: add `./llllloc/2_Skills/<group>/<skill-name>` to `.claude-plugin/marketplace.json`.
 6. Push the moment the skill is written, the same turn, no asking, never left for `end` (6 Nov 2026, his words): in the brain folder, `git add` the skill folder (and `marketplace.json`), commit `Skill <name>: <change>`, push to `origin main`. A push refused: `git pull --rebase`, then push again.
 7. Check: `git status -sb` shows `main...origin/main` with nothing ahead, and every skill folder has its line in `marketplace.json`. One is missing: go back to step 5. The reply names the commit and says the change reaches a new session after the plugin syncs.
@@ -133,9 +133,9 @@ Enough for a small fix. The kit holds the reasons and the checks.
 
 1. Skill.md under 500 lines and under 16,500 characters (HARD: all of it comes back after compacting). Description under 1,024 (HARD, enforced). Other size numbers are warnings (21 Oct 2026). Every other file is linked straight from SKILL.md, one level deep. Claude may read only the first 100 lines of a file it reached through another file.
 2. A file over 100 lines opens with a contents list.
-3. Detail matches risk. Exact steps where a mistake costs money, a client or a file. A plain goal where many ways work.
-4. Skills written for older models are often too detailed for Fable 5 and the 5.5 models, and can make the work worse. Test with the detail removed.
-5. Keep only what Claude cannot work out alone: his prices, names, paths, taste, decisions. Description in the third person: what it does and when it runs.
+3. Detail matches risk. Exact steps where a mistake costs money, a client or a file. A plain goal where many ways work. Fable 5.2 follows a rule to the letter: an absolute rule names its scope, its reason and its exception in one sentence (10 Nov 2026).
+4. Skills written for older models are often too detailed for Fable 5.2 and the 5.5 models, and can make the work worse. Test with the detail removed.
+5. Keep only what Claude cannot work out alone (his prices, names, paths, taste, decisions) AND what matters on every job that loads the skill (29 Nov 2026, his words: keep skills as lean as possible). The rest is a lesson file, read only when its name matches the job. Description in the third person: what it does and when it runs.
 6. A job with many steps gets numbered steps, a checklist to tick, and a go-back line after each check.
 7. Quality work runs check, fix, repeat until it passes. The check can be a list to compare against.
 8. A template says how strict it is. Style is shown with input and output pairs. A job that branches names the fork first.
@@ -143,7 +143,7 @@ Enough for a small fix. The kit holds the reasons and the checks.
 10. A rule that must hold every time needs more than capitals: a hook (THE CODE TAB below).
 11. Three test prompts before the skill is written. No with-and-without-skill test (his word, 16 Oct 2026). A change is tested old version against new on `TESTSET.md`, as `testing.md` says (21 Oct 2026).
 12. The most important rules sit at the top. After a compacted chat only about the first 5,000 tokens of a skill stay.
-13. Never ask Claude to write out its reasoning in the reply. The newest models can decline the whole request. A short explanation of the answer is fine.
+13. Never ask Claude to write out its reasoning in the reply. The newest models can decline the whole request. A short explanation of the answer is fine. A hard word cap per sentence can make its writing choppy: ask for short sentences with no number, unless he set the number (10 Nov 2026).
 
 ## THE CODE TAB (29 Oct 2026)
 
